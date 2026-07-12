@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sukhmani Construction — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+  :root{
+    --bg:#180F0B;--surface:#241610;--line:rgba(231,206,142,0.16);
+    --text:#FBF6EC;--text-dim:rgba(251,246,236,0.68);--accent:#D9B662;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Work Sans',sans-serif;padding:40px 24px;}
+  h1{font-family:'Fraunces',serif;font-size:1.8rem;margin:0 0 6px;}
+  p.sub{color:var(--text-dim);font-size:14px;margin:0 0 30px;}
+  .warn{background:#3a2410;border:1px solid var(--accent);border-radius:10px;padding:16px 20px;font-size:13.5px;color:var(--text-dim);margin-bottom:30px;line-height:1.6;}
+  .warn b{color:var(--accent);}
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5B8A5A;margin-right:6px;}
+  .live-dot.off{background:#B65C36;}
+  #gate{max-width:360px;margin:80px auto;text-align:center;}
+  #gate input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:15px;margin:14px 0;}
+  #gate button{width:100%;padding:12px;border-radius:999px;border:none;background:linear-gradient(135deg,#D9B662,#C79A3F);color:#180F0B;font-weight:600;cursor:pointer;}
+  #dashboard{display:none;max-width:1100px;margin:0 auto;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border-radius:12px;overflow:hidden;}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  th{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);}
+  tr:last-child td{border-bottom:none;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+  button.action{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:13px;}
+  button.action:hover{border-color:var(--accent);color:var(--accent);}
+  .empty{padding:60px 20px;text-align:center;color:var(--text-dim);}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-family:'JetBrains Mono',monospace;}
+  .badge.login{background:rgba(91,138,90,0.2);color:#8fc98d;}
+  .badge.plan{background:rgba(217,182,98,0.2);color:var(--accent);}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <h1>Admin Login</h1>
+  <p class="sub">Sukhmani Construction — Lead Dashboard</p>
+  <input type="password" id="adminPass" placeholder="Enter admin password">
+  <button onclick="checkPass()">Enter</button>
+  <p style="font-size:12px;color:var(--text-dim);margin-top:16px;">Default password: <b>sukhmani2026</b> — change it in this file before going live.</p>
+</div>
+
+<div id="dashboard">
+  <h1>Leads Dashboard</h1>
+  <p class="sub"><span class="live-dot" id="liveDot"></span><span id="liveLabel">Checking connection…</span></p>
+  <div class="warn" id="warnBox"></div>
+  <div class="toolbar">
+    <span id="countLabel" style="color:var(--text-dim);font-size:13.5px;"></span>
+    <div style="display:flex;gap:10px;">
+      <button class="action" onclick="exportCSV()">Export CSV</button>
+      <button class="action" onclick="clearLeads()">Clear Local Copy</button>
+    </div>
+  </div>
+  <div id="tableWrap"></div>
+</div>
+
+<script>
+// Paste the SAME firebaseConfig you used in index.html here so this dashboard reads the live,
+// shared lead database. Leave as-is (with REPLACE_ME) and this page will show only whatever
+// was captured on THIS browser via localStorage, as a fallback.
+const firebaseConfig = {
+  apiKey: "REPLACE_ME",
+  authDomain: "REPLACE_ME.firebaseapp.com",
+  projectId: "REPLACE_ME",
+  storageBucket: "REPLACE_ME.appspot.com",
+  messagingSenderId: "REPLACE_ME",
+  appId: "REPLACE_ME"
+};
+let firebaseReady = false;
+let db = null;
+try{
+  if(firebaseConfig.apiKey !== "REPLACE_ME"){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    firebaseReady = true;
+  }
+}catch(e){ console.warn('Firebase not configured on admin page yet.', e); }
+
+function checkPass(){
+  const val = document.getElementById('adminPass').value;
+  if(val === 'sukhmani2026'){
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    initDashboard();
+  } else {
+    alert('Incorrect password.');
+  }
+}
+document.getElementById('adminPass').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPass(); });
+
+function initDashboard(){
+  const liveDot = document.getElementById('liveDot');
+  const liveLabel = document.getElementById('liveLabel');
+  const warnBox = document.getElementById('warnBox');
+
+  if(firebaseReady){
+    liveDot.classList.remove('off');
+    liveLabel.textContent = 'Live — connected to Firestore (updates in real time, any device).';
+    warnBox.innerHTML = '<b>Connected.</b> This dashboard is now showing every lead from every visitor, on any device, in real time.';
+    db.collection('leads').orderBy('createdAt', 'desc').onSnapshot(snapshot=>{
+      const leads = snapshot.docs.map(d => d.data());
+      renderLeads(leads, true);
+    }, err=>{
+      console.error(err);
+      warnBox.innerHTML = '<b>Connection error.</b> Check your Firestore security rules allow reads from this admin page.';
+    });
+  } else {
+    liveDot.classList.add('off');
+    liveLabel.textContent = 'Local only — Firebase not connected yet.';
+    warnBox.innerHTML = '<b>Important:</b> Firebase isn\'t configured on this admin page yet, so it can only show leads captured on this exact browser/device via local storage — not a real shared dashboard. Paste your firebaseConfig at the top of this file (same one used in index.html) to see every lead from every visitor, live.';
+    renderLeads(getLocalLeads(), false);
+  }
+}
+
+function getLocalLeads(){
+  try{ return JSON.parse(localStorage.getItem('sukhmani_leads') || '[]').reverse(); }catch(e){ return []; }
+}
+
+function renderLeads(leads, isLive){
+  document.getElementById('countLabel').textContent = leads.length + (isLive ? ' lead(s) — all visitors' : ' lead(s) on this device');
+  const wrap = document.getElementById('tableWrap');
+  if(leads.length === 0){
+    wrap.innerHTML = '<div class="empty">No leads yet. Try the AI Planner on the main site.</div>';
+    return;
+  }
+  let rows = leads.map(l => {
+    const ts = l.createdAt && l.createdAt.toDate ? l.createdAt.toDate() : (l.timestamp ? new Date(l.timestamp) : null);
+    return `
+    <tr>
+      <td>${ts ? ts.toLocaleString('en-IN') : '—'}</td>
+      <td>${l.name || ''}</td>
+      <td>${l.phone || ''}</td>
+      <td>${l.location || ''}</td>
+      <td><span class="badge ${l.type}">${l.type === 'plan' ? 'AI Plan' : 'Login'}</span></td>
+      <td>${l.plot ? l.plot + ' sqft' : '—'}</td>
+      <td>${l.estCost || '—'}</td>
+    </tr>`;
+  }).join('');
+  wrap.innerHTML = `<table>
+    <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Location</th><th>Type</th><th>Plot</th><th>Est. Cost</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function exportCSV(){
+  const leads = firebaseReady ? null : getLocalLeads();
+  if(!leads || leads.length === 0){ alert('CSV export works on the local fallback view for now — use the Firestore console for a full export, or ask Claude to add a server-side export endpoint.'); return; }
+  const headers = ['timestamp','type','name','phone','location','plot','budget','floorsLabel','bedrooms','parking','ctype','estCost','estArea','estTime'];
+  const csvRows = [headers.join(',')];
+  leads.forEach(l=>{
+    csvRows.push(headers.map(h => `"${(l[h] ?? '').toString().replace(/"/g,'""')}"`).join(','));
+  });
+  const blob = new Blob([csvRows.join('\n')], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'sukhmani-leads.csv'; a.click();
+}
+
+function clearLeads(){
+  if(confirm('Delete leads stored locally on this browser only? This does not touch Firestore.')){
+    localStorage.removeItem('sukhmani_leads');
+    if(!firebaseReady) renderLeads([], false);
+  }
+}
+</script>
+</body>
+</html>
