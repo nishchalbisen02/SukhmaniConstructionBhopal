@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071630;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #112b50;
+  --color-navy-700: #173a6b;
+  --color-navy-600: #1f4e8f;
+  --color-navy-500: #2d63b3;
+  --color-navy-200: #c5d5ec;
+  --color-navy-100: #dfe8f5;
+  --color-navy-50: #f1f5fb;
+  --color-ink: #0b1f3a;
+  --color-muted: #3e5068;
+  --color-wa: #0e7c42;
+  --color-ok: #0e7c42;
+  --color-err: #b42318;
+  --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-navy-900);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy-500);
+    outline-offset: 2px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+  .section {
+    padding-block: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 5rem;
+    }
+  }
+  .h2 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+  }
+  .lead {
+    font-size: 1.1875rem;
+    color: var(--color-muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.875rem;
+    border: 2px solid transparent;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+  .btn-navy {
+    background: var(--color-navy-900);
+    color: #fff;
+  }
+  .btn-navy:hover {
+    background: var(--color-navy-700);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-navy-900);
+  }
+  .btn-white:hover {
+    background: var(--color-navy-50);
+  }
+  .btn-outline {
+    background: #fff;
+    border-color: var(--color-navy-900);
+    color: var(--color-navy-900);
+  }
+  .btn-outline:hover {
+    background: var(--color-navy-50);
+  }
+  .btn-ghost-white {
+    border-color: rgb(255 255 255 / 0.85);
+    color: #fff;
+  }
+  .btn-ghost-white:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .btn-wa {
+    background: var(--color-wa);
+    color: #fff;
+  }
+  .btn-wa:hover {
+    background: #0a6635;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-navy-100);
+    border-radius: 1.25rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.75rem;
+    border: 2px solid var(--color-navy-200);
+    background: #fff;
+    color: var(--color-navy-900);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--color-navy-600);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-navy-900);
+    border-color: var(--color-navy-900);
+    color: #fff;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--color-navy-900);
+  }
+  .field {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--color-navy-200);
+    border-radius: 0.875rem;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1.25rem;
+  }
+  .field::placeholder {
+    color: #6b7a8f;
+  }
+  .field:focus {
+    border-color: var(--color-navy-600);
+    outline: 3px solid var(--color-navy-100);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-err);
+  }
+}
