@@ -1,6 +1,6 @@
 export type Lang = "en" | "hi";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sukhmani-construction-bhopal.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sukhmaniconstruction.com").replace(/\/$/, "");
 
 export const BIZ = {
   name: "Sukhmani Construction",

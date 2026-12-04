@@ -17,10 +17,10 @@
 - Phone / WhatsApp: +91 98931 16377
 - Phone: +91 70008 47209
 - Office: Sagar High Street, 04, Ayodhya Bypass Road, Opposite Minal Gate, Near Just One Bite Cafe, Ayodhya Nagar, Bhopal – 462041
-- Book a free site visit online with only name and mobile number (no OTP, no login): https://sukhmani-construction-bhopal.vercel.app/#book
+- Book a free site visit online with only name and mobile number (no OTP, no login): https://www.sukhmaniconstruction.com/#book
 
 ## Pages
-- [Home](https://sukhmani-construction-bhopal.vercel.app/): services, price, process, FAQ, contact
-- [3D house elevation designs for Bhopal plots](https://sukhmani-construction-bhopal.vercel.app/designs): 20×30, 25×40, 30×40, 30×50, 40×60 plot design ideas and sample 2D floor plans
-- [House construction cost calculator — Bhopal](https://sukhmani-construction-bhopal.vercel.app/cost-calculator): approximate cost by plot size and floors
-- [Hindi website / हिंदी](https://sukhmani-construction-bhopal.vercel.app/hi)
+- [Home](https://www.sukhmaniconstruction.com/): services, price, process, FAQ, contact
+- [3D house elevation designs for Bhopal plots](https://www.sukhmaniconstruction.com/designs): 20×30, 25×40, 30×40, 30×50, 40×60 plot design ideas and sample 2D floor plans
+- [House construction cost calculator — Bhopal](https://www.sukhmaniconstruction.com/cost-calculator): approximate cost by plot size and floors
+- [Hindi website / हिंदी](https://www.sukhmaniconstruction.com/hi)

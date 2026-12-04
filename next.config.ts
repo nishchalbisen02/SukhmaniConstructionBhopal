@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     // URLs from the old static site keep working.
     return [
+      // Old Vercel address -> main domain, so Google sees one website.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "sukhmani-construction-bhopal.vercel.app" }],
+        destination: "https://www.sukhmaniconstruction.com/:path*",
+        permanent: true,
+      },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/admin.html", destination: "/admin", permanent: true },
     ];
