@@ -10,8 +10,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
  *  - Vercel Web Analytics ....... turn on in Vercel → Analytics (no key needed)
  */
 export default function Analytics() {
-  const ga = process.env.NEXT_PUBLIC_GA_ID?.trim();
-  const clarity = process.env.NEXT_PUBLIC_CLARITY_ID?.replace(/[^a-z0-9]/gi, "");
+  const ga = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-5MQC120XDF";
+  const clarity = (process.env.NEXT_PUBLIC_CLARITY_ID || "zodo2t814c").replace(/[^a-z0-9]/gi, "");
   const onVercel = Boolean(process.env.VERCEL);
   return (
     <>

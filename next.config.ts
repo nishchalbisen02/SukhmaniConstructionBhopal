@@ -31,7 +31,14 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "sukhmani-construction-bhopal.vercel.app" }],
-        destination: "https://www.sukhmaniconstruction.com/:path*",
+        destination: "https://sukhmaniconstruction.com/:path*",
+        permanent: true,
+      },
+      // www -> main domain (bare sukhmaniconstruction.com).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.sukhmaniconstruction.com" }],
+        destination: "https://sukhmaniconstruction.com/:path*",
         permanent: true,
       },
       { source: "/index.html", destination: "/", permanent: true },

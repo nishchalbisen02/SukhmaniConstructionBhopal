@@ -7,7 +7,7 @@ export function pageMetadata(opts: { lang: Lang; path: string; title: string; de
   const { lang, path, title, description } = opts;
   const url = localePath(lang, path);
   const verification: Metadata["verification"] = {};
-  if (process.env.NEXT_PUBLIC_GSC_VERIFICATION) verification.google = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+  verification.google = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "nfVAipgLyhaBrEEvdklgydCxxlNhKdw42ZXgWASTcSA";
   if (process.env.NEXT_PUBLIC_BING_VERIFICATION) verification.other = { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION };
   return {
     metadataBase: new URL(SITE_URL),
