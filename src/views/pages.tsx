@@ -3,7 +3,22 @@ import Link from "next/link";
 import Calculator from "@/components/Calculator";
 import LeadForm from "@/components/LeadForm";
 import { JsonLd, SiteShell } from "@/components/Shell";
-import { Areas, Contact, CostTable, DesignGrid, FaqList, FloorPlans, Hero, Process, Rate, Why, Work } from "@/components/Sections";
+import {
+  Contact,
+  CostTable,
+  DesignGrid,
+  FaqList,
+  FloorPlans,
+  Hero,
+  MarketCompare,
+  PackageCards,
+  Process,
+  SectionHead,
+  Sketches,
+  SpecTable,
+  Why,
+  Work,
+} from "@/components/Sections";
 import { getDict } from "@/content/dict";
 import { DESIGNS } from "@/content/designs";
 import { FAQS } from "@/content/faqs";
@@ -11,15 +26,28 @@ import { floorsLabel } from "@/lib/estimate";
 import { breadcrumbJsonLd, businessJsonLd, faqJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { BIZ, SITE_URL, localePath, type Lang } from "@/lib/site";
 
-function BookingSection({ lang, tight = false }: { lang: Lang; tight?: boolean }) {
+function BookingSection({ lang, tint = true }: { lang: Lang; tint?: boolean }) {
   return (
-    <section id="book" className={tight ? "pb-4 pt-6 md:pt-10" : "section"}>
+    <section id="book" className={`section scroll-mt-16 ${tint ? "section-tint" : ""}`}>
       <div className="wrap max-w-2xl">
         <LeadForm lang={lang} t={getDict(lang).form} />
       </div>
     </section>
   );
 }
+
+function PageHeader({ title, sub }: { title: string; sub: string }) {
+  return (
+    <section className="bg-brand py-10 text-white md:py-14">
+      <div className="wrap max-w-3xl text-center">
+        <h1 className="t-h1 text-white">{title}</h1>
+        <p className="mt-3 text-brand-100">{sub}</p>
+      </div>
+    </section>
+  );
+}
+
+const home = (lang: Lang) => ({ name: lang === "hi" ? "होम" : "Home", path: "/" });
 
 /* ================================================================= home */
 
@@ -30,38 +58,79 @@ export function homeMetadata(lang: Lang): Metadata {
     absoluteTitle: true,
     title:
       lang === "hi"
-        ? "भोपाल में घर निर्माण ₹1,900/वर्गफुट | बिना एडवांस | सुखमणि कंस्ट्रक्शन"
-        : "House Construction in Bhopal at ₹1,900/sq.ft | No Advance | Sukhmani Construction",
+        ? "भोपाल में घर निर्माण ₹1,500/वर्गफुट से | बिना एडवांस | सुखमणि कंस्ट्रक्शन"
+        : "House Construction in Bhopal from ₹1,500/sq.ft | No Advance | Sukhmani Construction",
     description:
       lang === "hi"
-        ? "भोपाल में अपना घर बनवाएं — ₹1,900 प्रति वर्गफुट सब शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त 2D नक्शा व 3D एलिवेशन। सिर्फ़ नाम और नंबर से मुफ़्त साइट विज़िट बुक करें।"
-        : "Build your home in Bhopal at ₹1,900/sq.ft all-inclusive with zero advance, branded material and a free 2D plan & 3D elevation. Book a free site visit with just your name and number.",
+        ? "भोपाल में अपना घर बनवाएं — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त 2D नक्शा व 3D डिज़ाइन। सिर्फ़ नाम और नंबर से मुफ़्त साइट विज़िट बुक करें।"
+        : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, branded material, free 2D plan & 3D design. Book a free site visit with just your name and number.",
   });
 }
 
 export function HomePage({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
   return (
     <SiteShell lang={lang} path="/">
       <JsonLd data={[businessJsonLd(lang), websiteJsonLd(lang), faqJsonLd(FAQS[lang])]} />
       <Hero lang={lang} />
-      <BookingSection lang={lang} tight />
-      <Why lang={lang} />
-      <section className="section bg-navy-50">
+      <section id="packages" className="section scroll-mt-16">
         <div className="wrap">
+          <SectionHead title={t.pkg.title} sub={t.pkg.sub} />
+          <PackageCards lang={lang} />
+          <MarketCompare lang={lang} />
+        </div>
+      </section>
+      <BookingSection lang={lang} />
+      <Why lang={lang} />
+      <Process lang={lang} />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead title={t.designs.title} sub={t.designs.sub} />
           <DesignGrid lang={lang} limit={3} />
         </div>
       </section>
-      <Rate lang={lang} />
-      <section id="cost" className="section">
+      <div className="section-tint">
+        <FaqList lang={lang} items={FAQS[lang].slice(0, 6)} />
+      </div>
+      <Contact lang={lang} />
+    </SiteShell>
+  );
+}
+
+/* ============================================================= packages */
+
+export function packagesMetadata(lang: Lang): Metadata {
+  const t = getDict(lang).pkg;
+  return pageMetadata({
+    lang,
+    path: "/packages",
+    absoluteTitle: true,
+    title: lang === "hi" ? `${t.pageTitle} — ₹1,500 और ₹1,900 | सुखमणि` : `${t.pageTitle} — ₹1,500 & ₹1,900 | Sukhmani`,
+    description: t.pageSub,
+  });
+}
+
+export function PackagesPage({ lang }: { lang: Lang }) {
+  const t = getDict(lang).pkg;
+  const faqs = FAQS[lang].slice(0, 3);
+  return (
+    <SiteShell lang={lang} path="/packages">
+      <JsonLd data={[faqJsonLd(faqs), breadcrumbJsonLd(lang, [home(lang), { name: t.pageTitle, path: "/packages" }])]} />
+      <PageHeader title={t.pageTitle} sub={t.pageSub} />
+      <section className="section">
         <div className="wrap">
-          <Calculator t={getDict(lang).calc} />
+          <PackageCards lang={lang} />
+          <MarketCompare lang={lang} />
         </div>
       </section>
-      <Process lang={lang} />
-      <Work lang={lang} />
-      <Areas lang={lang} />
-      <FaqList lang={lang} />
-      <Contact lang={lang} />
+      <section className="section section-tint">
+        <div className="wrap">
+          <SectionHead title={lang === "hi" ? "पूरी मटेरियल लिस्ट" : "Full material list"} sub={t.taxes} />
+          <SpecTable lang={lang} />
+        </div>
+      </section>
+      <FaqList lang={lang} items={faqs} />
+      <BookingSection lang={lang} />
     </SiteShell>
   );
 }
@@ -80,8 +149,7 @@ export function designsMetadata(lang: Lang): Metadata {
 }
 
 export function DesignsPage({ lang }: { lang: Lang }) {
-  const d = getDict(lang);
-  const t = d.designs;
+  const t = getDict(lang).designs;
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -100,35 +168,17 @@ export function DesignsPage({ lang }: { lang: Lang }) {
   };
   return (
     <SiteShell lang={lang} path="/designs">
-      <JsonLd
-        data={[
-          itemList,
-          breadcrumbJsonLd(lang, [
-            { name: lang === "hi" ? "होम" : "Home", path: "/" },
-            { name: t.pageTitle, path: "/designs" },
-          ]),
-        ]}
-      />
-      <section className="bg-navy-900 py-10 text-white md:py-14">
-        <div className="wrap">
-          <h1 className="text-[2rem] leading-tight text-white sm:text-5xl">{t.pageTitle}</h1>
-          <p className="mt-3 max-w-3xl text-xl text-navy-100">{t.pageSub}</p>
-          <a href="#book" className="btn btn-white mt-6 text-xl">
-            {d.bookVisit}
-          </a>
-        </div>
-      </section>
+      <JsonLd data={[itemList, breadcrumbJsonLd(lang, [home(lang), { name: t.pageTitle, path: "/designs" }])]} />
+      <PageHeader title={t.pageTitle} sub={t.pageSub} />
       <section className="section">
         <div className="wrap">
-          <DesignGrid lang={lang} headingLevel="none" />
+          <DesignGrid lang={lang} />
         </div>
       </section>
-      <section className="section bg-navy-50">
-        <div className="wrap">
-          <FloorPlans lang={lang} />
-        </div>
-      </section>
-      <BookingSection lang={lang} />
+      <FloorPlans lang={lang} />
+      <Sketches lang={lang} />
+      <Work lang={lang} />
+      <BookingSection lang={lang} tint={false} />
     </SiteShell>
   );
 }
@@ -147,35 +197,21 @@ export function costMetadata(lang: Lang): Metadata {
 }
 
 export function CostPage({ lang }: { lang: Lang }) {
-  const d = getDict(lang);
-  const t = d.calc;
+  const t = getDict(lang).calc;
   const costFaqs = FAQS[lang].slice(0, 3);
   return (
     <SiteShell lang={lang} path="/cost-calculator">
-      <JsonLd
-        data={[
-          faqJsonLd(costFaqs),
-          breadcrumbJsonLd(lang, [
-            { name: lang === "hi" ? "होम" : "Home", path: "/" },
-            { name: t.pageTitle, path: "/cost-calculator" },
-          ]),
-        ]}
-      />
-      <section className="bg-navy-900 py-10 text-white md:py-14">
-        <div className="wrap">
-          <h1 className="text-[2rem] leading-tight text-white sm:text-5xl">{t.pageTitle}</h1>
-          <p className="mt-3 max-w-3xl text-xl text-navy-100">{t.pageSub}</p>
-        </div>
-      </section>
+      <JsonLd data={[faqJsonLd(costFaqs), breadcrumbJsonLd(lang, [home(lang), { name: t.pageTitle, path: "/cost-calculator" }])]} />
+      <PageHeader title={t.pageTitle} sub={t.pageSub} />
       <section className="section">
         <div className="wrap">
-          <Calculator t={t} />
+          <Calculator t={t} lang={lang} />
           <div className="mx-auto mt-10 max-w-3xl">
-            <h2 className="h2">{t.howTitle}</h2>
-            <ul className="mt-4 space-y-2 text-lg">
+            <h2 className="t-h2">{t.howTitle}</h2>
+            <ul className="mt-4 space-y-2">
               {t.how.map((h) => (
                 <li key={h} className="flex gap-3">
-                  <span aria-hidden="true" className="font-bold text-navy-600">
+                  <span aria-hidden="true" className="font-bold text-brand">
                     •
                   </span>
                   {h}
@@ -185,11 +221,7 @@ export function CostPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-      <section className="section bg-navy-50">
-        <div className="wrap">
-          <CostTable lang={lang} />
-        </div>
-      </section>
+      <CostTable lang={lang} />
       <FaqList lang={lang} items={costFaqs} />
       <BookingSection lang={lang} />
     </SiteShell>
@@ -201,12 +233,12 @@ export function CostPage({ lang }: { lang: Lang }) {
 const PRIVACY: Record<Lang, { title: string; updated: string; body: [string, string][] }> = {
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: 4 December 2026",
+    updated: "Last updated: 6 December 2026",
     body: [
       ["Who we are", `${BIZ.legalName} (Sukhmani Construction), ${BIZ.street}, Bhopal ${BIZ.postalCode}. Phone ${BIZ.phoneDisplay}.`],
       [
         "What we collect",
-        "When you book a site visit we collect the details you type: name, mobile number and, only if you choose, email, plot size, area, visit day/time and message. We also record which page you used and how you reached our website (for example Google or WhatsApp).",
+        "When you book a site visit we collect the details you type: name, mobile number and, only if you choose, package, email, plot size, area, visit day/time and message. We also record which page you used and how you reached our website (for example Google or WhatsApp).",
       ],
       ["Why we collect it", "Only to call you back, plan your site visit and prepare your quotation. We do not sell or share your details with anyone for marketing."],
       [
@@ -219,12 +251,12 @@ const PRIVACY: Record<Lang, { title: string; updated: string; body: [string, str
   },
   hi: {
     title: "प्राइवेसी पॉलिसी",
-    updated: "अंतिम अपडेट: 4 दिसंबर 2026",
+    updated: "अंतिम अपडेट: 6 दिसंबर 2026",
     body: [
       ["हम कौन हैं", `${BIZ.legalName} (सुखमणि कंस्ट्रक्शन), ${BIZ.street}, भोपाल ${BIZ.postalCode}। फ़ोन ${BIZ.phoneDisplay}।`],
       [
         "हम क्या जानकारी लेते हैं",
-        "साइट विज़िट बुक करते समय आप जो लिखते हैं: नाम, मोबाइल नंबर और — केवल अगर आप चाहें — ईमेल, प्लॉट साइज़, जगह, विज़िट का दिन/समय और संदेश। हम यह भी दर्ज करते हैं कि आप किस पेज से और कैसे (जैसे गूगल या व्हाट्सएप) हमारी वेबसाइट पर आए।",
+        "साइट विज़िट बुक करते समय आप जो लिखते हैं: नाम, मोबाइल नंबर और — केवल अगर आप चाहें — पैकेज, ईमेल, प्लॉट साइज़, जगह, विज़िट का दिन/समय और संदेश। हम यह भी दर्ज करते हैं कि आप किस पेज से और कैसे (जैसे गूगल या व्हाट्सएप) हमारी वेबसाइट पर आए।",
       ],
       ["क्यों लेते हैं", "सिर्फ़ आपको कॉल करने, साइट विज़िट तय करने और कोटेशन बनाने के लिए। हम आपकी जानकारी किसी को बेचते या मार्केटिंग के लिए नहीं देते।"],
       [
@@ -253,17 +285,17 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
     <SiteShell lang={lang} path="/privacy" hasForm={false}>
       <section className="section">
         <div className="wrap max-w-3xl">
-          <h1 className="text-4xl">{p.title}</h1>
-          <p className="mt-2 text-muted">{p.updated}</p>
-          <div className="mt-8 space-y-6 text-lg">
+          <h1 className="t-h1">{p.title}</h1>
+          <p className="muted mt-2">{p.updated}</p>
+          <div className="mt-8 space-y-6">
             {p.body.map(([h, txt]) => (
               <div key={h}>
-                <h2 className="text-2xl">{h}</h2>
-                <p className="mt-2">{txt}</p>
+                <h2 className="t-h3">{h}</h2>
+                <p className="mt-1">{txt}</p>
               </div>
             ))}
           </div>
-          <Link href={`${localePath(lang, "/")}#book`} className="btn btn-navy mt-10">
+          <Link href={`${localePath(lang, "/")}#book`} className="btn btn-primary mt-10">
             {getDict(lang).bookVisit}
           </Link>
         </div>

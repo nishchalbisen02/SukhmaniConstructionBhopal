@@ -15,6 +15,7 @@ export interface LeadInput {
   name: string;
   phone: string;
   email: string;
+  package: string;
   requirement: string;
   plotSize: string;
   location: string;
@@ -89,6 +90,7 @@ function ensureSchema() {
         status text not null default 'new', notes text not null default ''
       )`;
       await sql`create index if not exists leads_created_idx on leads (created_at desc)`;
+      await sql`alter table leads add column if not exists package text not null default ''`;
       await sql`create table if not exists events (
         id bigserial primary key,
         created_at timestamptz not null default now(),
@@ -116,6 +118,7 @@ function rowToLead(r: Row): Lead {
     name: str(r.name),
     phone: str(r.phone),
     email: str(r.email),
+    package: str(r.package),
     requirement: str(r.requirement),
     plotSize: str(r.plot_size),
     location: str(r.location),
@@ -171,9 +174,9 @@ export async function insertLead(l: LeadInput): Promise<number> {
   if (sql) {
     await ensureSchema();
     const rows = (await sql`insert into leads (
-        name, phone, email, requirement, plot_size, location, visit_date, visit_slot, design, estimate, message,
+        name, phone, email, package, requirement, plot_size, location, visit_date, visit_slot, design, estimate, message,
         lang, page, source, channel, referrer, utm_source, utm_medium, utm_campaign, landing, visitor_id, device, ip_hash)
-      values (${l.name}, ${l.phone}, ${l.email}, ${l.requirement}, ${l.plotSize}, ${l.location}, ${l.visitDate},
+      values (${l.name}, ${l.phone}, ${l.email}, ${l.package}, ${l.requirement}, ${l.plotSize}, ${l.location}, ${l.visitDate},
         ${l.visitSlot}, ${l.design}, ${l.estimate}, ${l.message}, ${l.lang}, ${l.page}, ${l.source}, ${l.channel},
         ${l.referrer}, ${l.utmSource}, ${l.utmMedium}, ${l.utmCampaign}, ${l.landing}, ${l.visitorId}, ${l.device},
         ${l.ipHash})

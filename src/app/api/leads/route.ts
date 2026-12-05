@@ -61,6 +61,7 @@ export async function POST(req: Request) {
     name,
     phone,
     email,
+    package: s("package", 60),
     requirement: REQUIREMENTS.has(s("requirement", 20)) ? s("requirement", 20) : "",
     plotSize: s("plotSize", 40),
     location: s("location", 80),

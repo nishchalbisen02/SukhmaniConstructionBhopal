@@ -102,6 +102,7 @@ export interface Prefill {
   design?: string;
   designLabel?: string;
   estimate?: string;
+  pkg?: string;
 }
 
 /** Fills the booking form (design chosen / estimate) and scrolls to it. */

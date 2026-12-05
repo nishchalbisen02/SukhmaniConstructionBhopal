@@ -3,6 +3,7 @@ import { SITE_URL, localePath } from "@/lib/site";
 
 const PAGES: { path: string; priority: number; freq: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, freq: "weekly" },
+  { path: "/packages", priority: 0.95, freq: "monthly" },
   { path: "/designs", priority: 0.9, freq: "weekly" },
   { path: "/cost-calculator", priority: 0.9, freq: "monthly" },
   { path: "/privacy", priority: 0.2, freq: "yearly" },

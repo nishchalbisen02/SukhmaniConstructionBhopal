@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BIZ, SITE_URL, localePath, type Lang } from "./site";
 import type { Faq } from "@/content/faqs";
+import { PACKAGES } from "@/content/packages";
 
 export function pageMetadata(opts: { lang: Lang; path: string; title: string; description: string; absoluteTitle?: boolean }): Metadata {
   const { lang, path, title, description } = opts;
@@ -46,13 +47,13 @@ export function businessJsonLd(lang: Lang) {
     slogan: BIZ.slogan,
     description:
       lang === "hi"
-        ? "भोपाल में घर निर्माण — ₹1,900 प्रति वर्गफुट सब शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त साइट विज़िट।"
-        : "House construction company in Bhopal — ₹1,900 per sq.ft all-inclusive, zero advance (Pehle Kaam, Phir Daam), branded material, free site visit, 2D plan and 3D elevation.",
+        ? "भोपाल में घर निर्माण — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त साइट विज़िट।"
+        : "House construction company in Bhopal — ₹1,500 (Standard) and ₹1,900 (Premium) per sq.ft packages with all taxes included, zero advance (Pehle Kaam, Phir Daam), branded material, free site visit, 2D plan and 3D design.",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon.png`,
     image: [`${SITE_URL}/assets/images/house-completed.jpg`, `${SITE_URL}/designs/duplex-30x40.jpg`],
     telephone: BIZ.phone,
-    priceRange: "₹1,900 per sq.ft",
+    priceRange: "₹1,500–₹1,900 per sq.ft",
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
@@ -72,7 +73,7 @@ export function businessJsonLd(lang: Lang) {
       "@type": "OfferCatalog",
       name: "Construction services",
       itemListElement: [
-        ["Complete house construction", "Turnkey home construction in Bhopal at ₹1,900 per sq.ft, all-inclusive"],
+        ["Complete house construction", "Turnkey home construction in Bhopal from ₹1,500 per sq.ft, all taxes included"],
         ["2D floor plan and 3D elevation design", "Prepared after a free site visit"],
         ["Renovation and adding a floor", ""],
         ["Interior and false ceiling", ""],
@@ -84,11 +85,18 @@ export function businessJsonLd(lang: Lang) {
         itemOffered: { "@type": "Service", name, ...(description ? { description } : {}), areaServed: "Bhopal" },
       })),
     },
-    makesOffer: {
+    makesOffer: PACKAGES.map((p) => ({
       "@type": "Offer",
-      name: "Standard all-inclusive house construction",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: 1900, priceCurrency: "INR", unitText: "per sq.ft built-up area" },
-    },
+      name: `${p.name.en} house construction package`,
+      description: p.highlights.en.join("; "),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: p.rate,
+        priceCurrency: "INR",
+        unitText: "per sq.ft built-up area",
+        valueAddedTaxIncluded: true,
+      },
+    })),
   };
 }
 

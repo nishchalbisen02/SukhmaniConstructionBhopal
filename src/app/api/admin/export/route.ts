@@ -11,6 +11,7 @@ const COLUMNS = [
   ["name", "Name"],
   ["phone", "Phone"],
   ["email", "Email"],
+  ["package", "Package"],
   ["requirement", "Wants"],
   ["visitDate", "Visit date"],
   ["visitSlot", "Visit time"],

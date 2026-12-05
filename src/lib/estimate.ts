@@ -1,9 +1,10 @@
-export type Finish = "standard" | "premium" | "luxury";
+import { PACKAGES, type PackageId } from "@/content/packages";
 
-export const BASE_RATE = 1900;
-export const FINISH_MULT: Record<Finish, number> = { standard: 1, premium: 1.12, luxury: 1.25 };
 export const PLOT_MIN = 300;
 export const PLOT_MAX = 100000;
+export const START_RATE = Math.min(...PACKAGES.map((p) => p.rate));
+
+export const rateOf = (id: PackageId) => PACKAGES.find((p) => p.id === id)?.rate ?? START_RATE;
 
 /** Ground floor ~90% of plot, every upper floor ~85% (same rule as the original site). */
 export function builtUpArea(plot: number, floors: number) {
@@ -12,13 +13,14 @@ export function builtUpArea(plot: number, floors: number) {
   return area;
 }
 
-export function estimate(plot: number, floors: number, finish: Finish = "standard") {
+/** Cost = built-up area × package rate (taxes included), shown as a ±5% range. */
+export function estimate(plot: number, floors: number, pkg: PackageId = "standard") {
   const area = builtUpArea(plot, floors);
-  const mid = area * BASE_RATE * FINISH_MULT[finish];
+  const mid = area * rateOf(pkg);
   return {
     area: Math.round(area),
-    low: mid * 0.92,
-    high: mid * 1.08,
+    low: mid * 0.95,
+    high: mid * 1.05,
     months: Math.round(6 + floors * 2.5),
   };
 }
@@ -26,8 +28,3 @@ export function estimate(plot: number, floors: number, finish: Finish = "standar
 export const lakh = (n: number) => (n / 100000).toFixed(1);
 export const inr = (n: number) => Math.round(n).toLocaleString("en-IN");
 export const floorsLabel = (floors: number) => (floors === 1 ? "G" : `G+${floors - 1}`);
-
-export function rangeText(plot: number, floors: number, finish: Finish = "standard") {
-  const e = estimate(plot, floors, finish);
-  return `₹${lakh(e.low)}–${lakh(e.high)} lakh`;
-}

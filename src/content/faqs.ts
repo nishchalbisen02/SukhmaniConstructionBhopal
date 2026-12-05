@@ -10,7 +10,11 @@ export const FAQS: Record<Lang, Faq[]> = {
   en: [
     {
       q: "What is the cost of building a house in Bhopal per sq.ft?",
-      a: "With Sukhmani Construction, standard all-inclusive construction in Bhopal costs ₹1,900 per sq.ft of built-up area. This covers structural drawings and all material from foundation to final paint. Premium and luxury finishes cost more. For example, a G+1 house on a 1,200 sq.ft plot (about 2,100 sq.ft built-up) costs roughly ₹37–43 lakh at the standard rate.",
+      a: "Sukhmani Construction has two packages in Bhopal: Standard at ₹1,500 per sq.ft and Premium at ₹1,900 per sq.ft of built-up area, both including all taxes, structural drawings and all material. For example, a G+1 house on a 1,200 sq.ft plot (about 2,100 sq.ft built-up) costs about ₹31.5 lakh in Standard and ₹40 lakh in Premium. Many Bhopal builders charge ₹1,700–₹2,400 per sq.ft for a finished home, often with GST extra.",
+    },
+    {
+      q: "What is the difference between the ₹1,500 and ₹1,900 packages?",
+      a: "Both include structural drawings, all material and all taxes. Premium (₹1,900) adds Goel TMT steel, a 6,000 L sump with 5,000 L tank, UPVC windows with mosquito mesh, better tiles and kitchen granite, false ceiling, wallpaper, a TV unit, and anti-termite and waterproofing with guarantee papers.",
     },
     {
       q: "Do I have to pay any advance?",
@@ -22,7 +26,7 @@ export const FAQS: Record<Lang, Faq[]> = {
     },
     {
       q: "Which brands of material do you use?",
-      a: "Ultratech or ACC cement, Goel TMT steel, Polycab or Anchor wiring, Havells or Anchor switches and MCBs, Asian Paints, Birla White putty, Saint-Gobain glass and Jindal SS 304 railings. The brands are written in your quotation.",
+      a: "UltraTech or ACC cement, Polycab or Anchor wiring, Anchor or Havells modular switches, Asian Paints and Birla White putty in both packages. Steel is Raipur TMT in Standard and Goel TMT in Premium. The exact brands are written in your quotation.",
     },
     {
       q: "Do you make the 2D plan and 3D elevation design?",
@@ -52,7 +56,11 @@ export const FAQS: Record<Lang, Faq[]> = {
   hi: [
     {
       q: "भोपाल में घर बनाने का खर्च प्रति वर्गफुट कितना है?",
-      a: "सुखमणि कंस्ट्रक्शन के साथ भोपाल में स्टैंडर्ड, सब-कुछ-शामिल निर्माण ₹1,900 प्रति वर्गफुट (निर्मित क्षेत्र) है। इसमें स्ट्रक्चरल ड्रॉइंग और नींव से फाइनल पेंट तक पूरा मटेरियल शामिल है। प्रीमियम और लग्ज़री फिनिश में ज़्यादा लगता है। उदाहरण: 1,200 वर्गफुट प्लॉट पर G+1 घर (लगभग 2,100 वर्गफुट निर्मित) स्टैंडर्ड रेट पर लगभग ₹37–43 लाख में बनता है।",
+      a: "सुखमणि कंस्ट्रक्शन के भोपाल में दो पैकेज हैं: स्टैंडर्ड ₹1,500 और प्रीमियम ₹1,900 प्रति वर्गफुट (निर्मित क्षेत्र), दोनों में सारे टैक्स, स्ट्रक्चरल ड्रॉइंग और पूरा मटेरियल शामिल। उदाहरण: 1,200 वर्गफुट प्लॉट पर G+1 घर (लगभग 2,100 वर्गफुट निर्मित) स्टैंडर्ड में लगभग ₹31.5 लाख और प्रीमियम में लगभग ₹40 लाख। भोपाल के कई बिल्डर तैयार घर के लिए ₹1,700–2,400 प्रति वर्गफुट लेते हैं, अक्सर GST अलग से।",
+    },
+    {
+      q: "₹1,500 और ₹1,900 वाले पैकेज में क्या फ़र्क है?",
+      a: "दोनों में स्ट्रक्चरल ड्रॉइंग, पूरा मटेरियल और सारे टैक्स शामिल हैं। प्रीमियम (₹1,900) में गोयल TMT सरिया, 6,000 L संप और 5,000 L टंकी, मच्छर जाली वाली UPVC खिड़कियां, बेहतर टाइल और किचन ग्रेनाइट, फॉल्स सीलिंग, वॉलपेपर, TV यूनिट, और गारंटी के साथ दीमक-रोधी व वॉटरप्रूफिंग भी मिलती है।",
     },
     {
       q: "क्या कोई एडवांस देना पड़ता है?",
@@ -64,7 +72,7 @@ export const FAQS: Record<Lang, Faq[]> = {
     },
     {
       q: "आप किन ब्रांड का मटेरियल लगाते हैं?",
-      a: "अल्ट्राटेक या ACC सीमेंट, गोयल TMT सरिया, पॉलीकैब या एंकर वायर, हैवेल्स या एंकर स्विच और MCB, एशियन पेंट्स, बिरला व्हाइट पुट्टी, सेंट-गोबेन कांच और जिंदल SS 304 रेलिंग। ब्रांड आपके कोटेशन में लिखे जाते हैं।",
+      a: "दोनों पैकेज में अल्ट्राटेक या ACC सीमेंट, पॉलीकैब या एंकर वायर, एंकर या हैवेल्स मॉड्यूलर स्विच, एशियन पेंट्स और बिरला व्हाइट पुट्टी। सरिया स्टैंडर्ड में रायपुर TMT और प्रीमियम में गोयल TMT। सही ब्रांड आपके कोटेशन में लिखे जाते हैं।",
     },
     {
       q: "क्या आप 2D नक्शा और 3D एलिवेशन बनाते हैं?",

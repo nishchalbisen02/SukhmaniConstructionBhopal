@@ -11,6 +11,7 @@ export async function notifyNewLead(lead: LeadInput & { id: number }) {
     `Name: ${lead.name}`,
     `Phone: ${lead.phone}`,
     lead.email && `Email: ${lead.email}`,
+    lead.package && `Package: ${lead.package}`,
     lead.requirement && `Wants: ${lead.requirement}`,
     lead.visitDate && `Visit: ${lead.visitDate} ${lead.visitSlot}`,
     lead.plotSize && `Plot: ${lead.plotSize}`,

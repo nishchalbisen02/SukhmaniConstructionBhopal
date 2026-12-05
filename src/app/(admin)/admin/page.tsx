@@ -119,6 +119,12 @@ function LeadCard({ l }: { l: Lead }) {
             </dd>
           </div>
         ) : null}
+        {l.package ? (
+          <div className="sm:col-span-2">
+            <dt className="inline font-semibold">Package: </dt>
+            <dd className="inline font-bold text-navy-700">{l.package}</dd>
+          </div>
+        ) : null}
         {l.requirement ? (
           <div>
             <dt className="inline font-semibold">Wants: </dt>
