@@ -1,7 +1,7 @@
 # Sukhmani Construction Bhopal — website
 
 Live at **https://www.sukhmaniconstruction.com** — Next.js 16 (React) lead-generation website. Navy & white, mobile-first, English + Hindi (`/hi`).
-Visitors book a free site visit with only **name + mobile number** — no OTP, no login.
+Visitors book a free consultation with only **name + mobile number** — no OTP, no login.
 Every booking lands in the owner's admin panel at **/admin**.
 
 ## Pages

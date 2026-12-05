@@ -62,8 +62,8 @@ export function homeMetadata(lang: Lang): Metadata {
         : "House Construction in Bhopal from ₹1,500/sq.ft | No Advance | Sukhmani Construction",
     description:
       lang === "hi"
-        ? "भोपाल में अपना घर बनवाएं — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त 2D नक्शा व 3D डिज़ाइन। सिर्फ़ नाम और नंबर से मुफ़्त साइट विज़िट बुक करें।"
-        : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, branded material, free 2D plan & 3D design. Book a free site visit with just your name and number.",
+        ? "भोपाल में अपना घर बनवाएं — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त 2D नक्शा व 3D डिज़ाइन। सिर्फ़ नाम और नंबर से मुफ़्त कंसल्टेशन बुक करें।"
+        : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, branded material, free 2D plan & 3D design. Book a free consultation with just your name and number.",
   });
 }
 
@@ -238,7 +238,7 @@ const PRIVACY: Record<Lang, { title: string; updated: string; body: [string, str
       ["Who we are", `${BIZ.legalName} (Sukhmani Construction), ${BIZ.street}, Bhopal ${BIZ.postalCode}. Phone ${BIZ.phoneDisplay}.`],
       [
         "What we collect",
-        "When you book a site visit we collect the details you type: name, mobile number and, only if you choose, package, email, plot size, area, visit day/time and message. We also record which page you used and how you reached our website (for example Google or WhatsApp).",
+        "When you book a consultation we collect the details you type: name, mobile number and, only if you choose, package, email, plot size, area, preferred day/time and message. We also record which page you used and how you reached our website (for example Google or WhatsApp).",
       ],
       ["Why we collect it", "Only to call you back, plan your site visit and prepare your quotation. We do not sell or share your details with anyone for marketing."],
       [
@@ -256,7 +256,7 @@ const PRIVACY: Record<Lang, { title: string; updated: string; body: [string, str
       ["हम कौन हैं", `${BIZ.legalName} (सुखमणि कंस्ट्रक्शन), ${BIZ.street}, भोपाल ${BIZ.postalCode}। फ़ोन ${BIZ.phoneDisplay}।`],
       [
         "हम क्या जानकारी लेते हैं",
-        "साइट विज़िट बुक करते समय आप जो लिखते हैं: नाम, मोबाइल नंबर और — केवल अगर आप चाहें — पैकेज, ईमेल, प्लॉट साइज़, जगह, विज़िट का दिन/समय और संदेश। हम यह भी दर्ज करते हैं कि आप किस पेज से और कैसे (जैसे गूगल या व्हाट्सएप) हमारी वेबसाइट पर आए।",
+        "कंसल्टेशन बुक करते समय आप जो लिखते हैं: नाम, मोबाइल नंबर और — केवल अगर आप चाहें — पैकेज, ईमेल, प्लॉट साइज़, जगह, पसंदीदा दिन/समय और संदेश। हम यह भी दर्ज करते हैं कि आप किस पेज से और कैसे (जैसे गूगल या व्हाट्सएप) हमारी वेबसाइट पर आए।",
       ],
       ["क्यों लेते हैं", "सिर्फ़ आपको कॉल करने, साइट विज़िट तय करने और कोटेशन बनाने के लिए। हम आपकी जानकारी किसी को बेचते या मार्केटिंग के लिए नहीं देते।"],
       [

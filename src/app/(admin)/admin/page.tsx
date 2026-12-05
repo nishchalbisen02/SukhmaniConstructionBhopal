@@ -88,7 +88,7 @@ function Stat({ label, value, sub }: { label: string; value: number | string; su
 }
 
 function LeadCard({ l }: { l: Lead }) {
-  const greet = `Namaste ${l.name} ji, Sukhmani Construction se baat kar rahe hain. Aapki free site visit ke liye message kiya hai.`;
+  const greet = `Namaste ${l.name} ji, Sukhmani Construction se baat kar rahe hain. Aapke free consultation ke liye message kiya hai.`;
   const wa = waLink(greet).replace(/wa\.me\/\d+/, `wa.me/91${l.phone}`);
   return (
     <article className="card p-4">

@@ -30,11 +30,11 @@ export const FAQS: Record<Lang, Faq[]> = {
     },
     {
       q: "Do you make the 2D plan and 3D elevation design?",
-      a: "Yes. After the free site visit we prepare a 2D floor plan and a 3D front elevation for your plot, along with a fixed-price quotation.",
+      a: "Yes. After the site visit we prepare a 2D floor plan and a 3D front elevation for your plot, along with a fixed-price quotation.",
     },
     {
-      q: "Is the site visit really free?",
-      a: "Yes. Our engineer visits your plot anywhere in Bhopal for free, with no obligation. Book it with just your name and mobile number — no OTP or login.",
+      q: "Is the consultation really free?",
+      a: "Yes. Talking to our engineer about your house, budget and package is free, with no obligation. Book it with just your name and mobile number — no OTP or login.",
     },
     {
       q: "Can the house be planned as per Vastu?",
@@ -50,7 +50,7 @@ export const FAQS: Record<Lang, Faq[]> = {
     },
     {
       q: "How do I start?",
-      a: "Call 98931 16377, message us on WhatsApp, or fill the 2-field form on this website. We call you back and fix a free site visit at a time that suits you.",
+      a: "Call 98931 16377, message us on WhatsApp, or fill the 2-field form on this website. We call you back for a free consultation and then fix a site visit at a time that suits you.",
     },
   ],
   hi: [
@@ -76,11 +76,11 @@ export const FAQS: Record<Lang, Faq[]> = {
     },
     {
       q: "क्या आप 2D नक्शा और 3D एलिवेशन बनाते हैं?",
-      a: "हाँ। मुफ़्त साइट विज़िट के बाद हम आपके प्लॉट का 2D नक्शा और 3D फ्रंट एलिवेशन, तय कीमत के कोटेशन के साथ देते हैं।",
+      a: "हाँ। साइट विज़िट के बाद हम आपके प्लॉट का 2D नक्शा और 3D फ्रंट एलिवेशन, तय कीमत के कोटेशन के साथ देते हैं।",
     },
     {
-      q: "क्या साइट विज़िट सच में मुफ़्त है?",
-      a: "हाँ। हमारा इंजीनियर भोपाल में कहीं भी आपका प्लॉट मुफ़्त में देखने आता है, कोई बाध्यता नहीं। सिर्फ़ नाम और मोबाइल नंबर से बुक करें — कोई OTP या लॉगिन नहीं।",
+      q: "क्या कंसल्टेशन सच में मुफ़्त है?",
+      a: "हाँ। अपने घर, बजट और पैकेज के बारे में हमारे इंजीनियर से बात करना मुफ़्त है, कोई बाध्यता नहीं। सिर्फ़ नाम और मोबाइल नंबर से बुक करें — कोई OTP या लॉगिन नहीं।",
     },
     {
       q: "क्या घर वास्तु के हिसाब से बन सकता है?",
@@ -96,7 +96,7 @@ export const FAQS: Record<Lang, Faq[]> = {
     },
     {
       q: "शुरुआत कैसे करें?",
-      a: "98931 16377 पर कॉल करें, व्हाट्सएप करें, या इस वेबसाइट पर 2 चीज़ों वाला फॉर्म भरें। हम कॉल करके आपकी सुविधा के समय पर मुफ़्त साइट विज़िट तय करेंगे।",
+      a: "98931 16377 पर कॉल करें, व्हाट्सएप करें, या इस वेबसाइट पर 2 चीज़ों वाला फॉर्म भरें। हम कॉल करके मुफ़्त कंसल्टेशन देंगे और फिर आपकी सुविधा के समय पर साइट विज़िट तय करेंगे।",
     },
   ],
 };

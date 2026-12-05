@@ -193,7 +193,7 @@ function Footer({ lang }: { lang: Lang }) {
   );
 }
 
-/** Pages without their own booking form pass hasForm={false}; the "Book Visit" button then goes to the home page form. */
+/** Pages without their own booking form pass hasForm={false}; the "Free Consult" button then goes to the home page form. */
 export function SiteShell({ lang, path, hasForm = true, children }: { lang: Lang; path: string; hasForm?: boolean; children: React.ReactNode }) {
   const bookHref = hasForm ? "#book" : `${localePath(lang, "/")}#book`;
   return (

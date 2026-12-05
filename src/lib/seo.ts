@@ -47,8 +47,8 @@ export function businessJsonLd(lang: Lang) {
     slogan: BIZ.slogan,
     description:
       lang === "hi"
-        ? "भोपाल में घर निर्माण — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त साइट विज़िट।"
-        : "House construction company in Bhopal — ₹1,500 (Standard) and ₹1,900 (Premium) per sq.ft packages with all taxes included, zero advance (Pehle Kaam, Phir Daam), branded material, free site visit, 2D plan and 3D design.",
+        ? "भोपाल में घर निर्माण — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त कंसल्टेशन।"
+        : "House construction company in Bhopal — ₹1,500 (Standard) and ₹1,900 (Premium) per sq.ft packages with all taxes included, zero advance (Pehle Kaam, Phir Daam), branded material, free consultation, 2D plan and 3D design.",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon.png`,
     image: [`${SITE_URL}/assets/images/house-completed.jpg`, `${SITE_URL}/designs/duplex-30x40.jpg`],
@@ -74,7 +74,7 @@ export function businessJsonLd(lang: Lang) {
       name: "Construction services",
       itemListElement: [
         ["Complete house construction", "Turnkey home construction in Bhopal from ₹1,500 per sq.ft, all taxes included"],
-        ["2D floor plan and 3D elevation design", "Prepared after a free site visit"],
+        ["2D floor plan and 3D elevation design", "Prepared after the site visit"],
         ["Renovation and adding a floor", ""],
         ["Interior and false ceiling", ""],
         ["Modular kitchen and sanitary", ""],
