@@ -55,48 +55,48 @@ export const FAQS: Record<Lang, Faq[]> = {
   ],
   hi: [
     {
-      q: "भोपाल में घर बनाने का खर्च प्रति वर्गफुट कितना है?",
-      a: "सुखमणि कंस्ट्रक्शन के भोपाल में दो पैकेज हैं: स्टैंडर्ड ₹1,500 और प्रीमियम ₹1,900 प्रति वर्गफुट (निर्मित क्षेत्र), दोनों में सारे टैक्स, स्ट्रक्चरल ड्रॉइंग और पूरा मटेरियल शामिल। उदाहरण: 1,200 वर्गफुट प्लॉट पर G+1 घर (लगभग 2,100 वर्गफुट निर्मित) स्टैंडर्ड में लगभग ₹31.5 लाख और प्रीमियम में लगभग ₹40 लाख। भोपाल के कई बिल्डर तैयार घर के लिए ₹1,700–2,400 प्रति वर्गफुट लेते हैं, अक्सर GST अलग से।",
+      q: "Bhopal me ghar banwane ka kharcha per sq.ft kitna hai?",
+      a: "Sukhmani Construction ke Bhopal me do package hain: Standard ₹1,500 per sq.ft aur Premium ₹1,900 per sq.ft (built-up area par). Dono me saare tax, structural drawing aur poora material shamil hai. Jaise 1,200 sq.ft plot par G+1 ghar (lagbhag 2,100 sq.ft built-up) Standard me lagbhag ₹31.5 lakh aur Premium me ₹40 lakh ka banta hai. Bhopal ke kai builder poore ghar ke ₹1,700–₹2,400 per sq.ft lete hain, aur GST aksar alag hota hai.",
     },
     {
-      q: "₹1,500 और ₹1,900 वाले पैकेज में क्या फ़र्क है?",
-      a: "दोनों में स्ट्रक्चरल ड्रॉइंग, पूरा मटेरियल और सारे टैक्स शामिल हैं। प्रीमियम (₹1,900) में गोयल TMT सरिया, 6,000 L संप और 5,000 L टंकी, मच्छर जाली वाली UPVC खिड़कियां, बेहतर टाइल और किचन ग्रेनाइट, फॉल्स सीलिंग, वॉलपेपर, TV यूनिट, और गारंटी के साथ दीमक-रोधी व वॉटरप्रूफिंग भी मिलती है।",
+      q: "₹1,500 aur ₹1,900 package me kya fark hai?",
+      a: "Dono me structural drawing, poora material aur saare tax shamil hain. Premium (₹1,900) me extra milta hai: Goel TMT sariya, 6,000 L sump aur 5,000 L tanki, machhar jaali wali UPVC khidkiyan, better tiles aur kitchen granite, false ceiling, wallpaper, TV unit, aur deemak-rodhi + waterproofing guarantee papers ke saath. Dono package ki poori PDF website par View / Download kar sakte hain.",
     },
     {
-      q: "क्या कोई एडवांस देना पड़ता है?",
-      a: "नहीं। हमारा नियम है पहले काम, फिर दाम — हर चरण पूरा होने और आपके व हमारे इंजीनियर के जाँचने के बाद ही उस चरण का भुगतान।",
+      q: "Kya koi advance dena padega?",
+      a: "Nahi. Hamara niyam hai Pehle Kaam, Phir Daam — aap har stage ka paisa tabhi dete hain jab woh stage poora ho jaye aur aap + hamara engineer check kar lein.",
     },
     {
-      q: "घर बनने में कितना समय लगता है?",
-      a: "आम तौर पर G+1 घर 10–12 महीने में बनता है। सिर्फ़ ग्राउंड फ्लोर जल्दी बनता है और G+2 में ज़्यादा समय लगता है। समय-सीमा आपके कोटेशन में लिखी जाती है।",
+      q: "Ghar banne me kitna time lagta hai?",
+      a: "Normal G+1 ghar me 10–12 mahine lagte hain. Sirf ground floor jaldi banta hai, G+2 me thoda zyada time lagta hai. Timeline aapke quotation me likhi hoti hai.",
     },
     {
-      q: "आप किन ब्रांड का मटेरियल लगाते हैं?",
-      a: "दोनों पैकेज में अल्ट्राटेक या ACC सीमेंट, पॉलीकैब या एंकर वायर, एंकर या हैवेल्स मॉड्यूलर स्विच, एशियन पेंट्स और बिरला व्हाइट पुट्टी। सरिया स्टैंडर्ड में रायपुर TMT और प्रीमियम में गोयल TMT। सही ब्रांड आपके कोटेशन में लिखे जाते हैं।",
+      q: "Kaun se brand ka material lagate ho?",
+      a: "Dono package me UltraTech ya ACC cement, Polycab ya Anchor wiring, Anchor ya Havells modular switch, Asian Paints aur Birla White putty. Sariya Standard me Raipur TMT aur Premium me Goel TMT. Exact brand aapke quotation me likhe hote hain.",
     },
     {
-      q: "क्या आप 2D नक्शा और 3D एलिवेशन बनाते हैं?",
-      a: "हाँ। साइट विज़िट के बाद हम आपके प्लॉट का 2D नक्शा और 3D फ्रंट एलिवेशन, तय कीमत के कोटेशन के साथ देते हैं।",
+      q: "Kya aap 2D naksha aur 3D elevation design banate ho?",
+      a: "Haan. Site visit ke baad hum aapke plot ke liye 2D floor plan aur 3D front elevation banate hain, saath me fixed-price quotation.",
     },
     {
-      q: "क्या कंसल्टेशन सच में मुफ़्त है?",
-      a: "हाँ। अपने घर, बजट और पैकेज के बारे में हमारे इंजीनियर से बात करना मुफ़्त है, कोई बाध्यता नहीं। सिर्फ़ नाम और मोबाइल नंबर से बुक करें — कोई OTP या लॉगिन नहीं।",
+      q: "Kya consultation sach me free hai?",
+      a: "Haan. Hamare engineer se aapke ghar, budget aur package ke baare me baat karna bilkul free hai, koi zabardasti nahi. Sirf naam aur mobile number se book karein — na OTP, na login.",
     },
     {
-      q: "क्या घर वास्तु के हिसाब से बन सकता है?",
-      a: "हाँ। साइट विज़िट पर अपनी वास्तु ज़रूरतें बताएं, नक्शा उसी के अनुसार बनाया जाता है।",
+      q: "Kya ghar Vastu ke hisaab se ban sakta hai?",
+      a: "Haan. Site visit par apni Vastu ki zaroorat batayein, naksha usi hisaab se banega.",
     },
     {
-      q: "क्या आप मरम्मत, नई मंज़िल या इंटीरियर भी करते हैं?",
-      a: "हाँ — मरम्मत, नई मंज़िल जोड़ना, इंटीरियर और फॉल्स सीलिंग, मॉड्यूलर किचन, फैब्रिकेशन (SS/MS रेलिंग और गेट) और कमर्शियल बिल्डिंग जैसे नीचे दुकान ऊपर फ्लैट।",
+      q: "Kya aap renovation, nayi manzil ya interior ka kaam bhi karte ho?",
+      a: "Haan — renovation, nayi manzil, interior aur false ceiling, modular kitchen, fabrication (SS/MS railing aur gate) aur commercial building jaise neeche dukaan, upar flat.",
     },
     {
-      q: "आप भोपाल के किन इलाकों में काम करते हैं?",
-      a: "पूरे भोपाल में — अयोध्या बायपास, कोलार रोड, होशंगाबाद रोड, अवधपुरी, कटारा हिल्स, बावड़िया कलां और मिसरोद समेत। हमारा ऑफिस अयोध्या बायपास रोड पर, मीनल गेट के सामने है।",
+      q: "Bhopal ke kaun se area me kaam karte ho?",
+      a: "Poore Bhopal me — Ayodhya Bypass, Kolar Road, Hoshangabad Road, Awadhpuri, Katara Hills, Bawadia Kalan, Misrod aur aas-paas. Hamara office Ayodhya Bypass Road par, Minal Gate ke saamne hai.",
     },
     {
-      q: "शुरुआत कैसे करें?",
-      a: "98931 16377 पर कॉल करें, व्हाट्सएप करें, या इस वेबसाइट पर 2 चीज़ों वाला फॉर्म भरें। हम कॉल करके मुफ़्त कंसल्टेशन देंगे और फिर आपकी सुविधा के समय पर साइट विज़िट तय करेंगे।",
+      q: "Shuru kaise karein?",
+      a: "98931 16377 par call karein, WhatsApp karein, ya website par 2 field ka form bharein. Hum aapko free consultation ke liye call karenge, phir aapke time ke hisaab se site visit fix karenge.",
     },
   ],
 };

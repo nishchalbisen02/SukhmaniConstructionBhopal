@@ -3,13 +3,31 @@ import Link from "next/link";
 import { getDict } from "@/content/dict";
 import { DESIGNS, type Design } from "@/content/designs";
 import { FAQS, type Faq } from "@/content/faqs";
-import { MARKET, PACKAGES, SPEC } from "@/content/packages";
+import { MARKET, PACKAGES } from "@/content/packages";
 import { PLANS, type FloorPlan } from "@/content/plans";
 import { SKETCHES } from "@/content/sketches";
 import { estimate, floorsLabel, inr, lakh } from "@/lib/estimate";
 import { BIZ, localePath, waLink, type Lang } from "@/lib/site";
 import { BookButton } from "./LeadForm";
-import { ArrowIcon, BrickIcon, CalendarIcon, CheckIcon, ChevronIcon, DocIcon, HelmetIcon, PhoneIcon, PinIcon, ShieldIcon, WhatsAppIcon } from "./Icons";
+import {
+  ArrowIcon,
+  BrickIcon,
+  CalendarIcon,
+  CheckIcon,
+  ChevronIcon,
+  DocIcon,
+  DownloadIcon,
+  EyeIcon,
+  HelmetIcon,
+  HomeIcon,
+  LayersIcon,
+  PhoneIcon,
+  PinIcon,
+  ShieldIcon,
+  ShopIcon,
+  SofaIcon,
+  WhatsAppIcon,
+} from "./Icons";
 
 /* ------------------------------------------------------------ building blocks */
 
@@ -33,24 +51,38 @@ function Tick({ light = false }: { light?: boolean }) {
 
 /* ----------------------------------------------------------------------- hero */
 
+const PLOT_SIZES = ["20×30", "25×40", "30×40", "30×50", "40×60"];
+
 export function Hero({ lang }: { lang: Lang }) {
   const t = getDict(lang).hero;
   return (
-    <section className="bg-brand text-white">
-      <div className="wrap grid items-center gap-8 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
+    <section className="relative isolate overflow-hidden bg-brand-deep text-white">
+      <Image
+        src="/designs/duplex-30x40.jpg"
+        alt={t.imgAlt}
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[center_40%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-deep/90 via-brand-deep/80 to-brand-deep/95 md:bg-gradient-to-r md:from-brand-deep/95 md:via-brand-deep/80 md:to-brand-deep/30" />
+      <div className="wrap grid items-center gap-8 pb-16 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-24 md:pt-16">
         <div>
-          <p className="t-small inline-block rounded-full bg-white/15 px-3 py-1">{t.badge}</p>
-          <h1 className="t-h1 mt-4 text-white">{t.title}</h1>
+          <p className="t-small inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 backdrop-blur">
+            <CheckIcon className="size-4" /> {t.badge}
+          </p>
+          <h1 className="t-h1 mt-4 text-white md:text-[3.25rem]">{t.title}</h1>
           <p className="mt-4 text-brand-100 md:text-lg">{t.sub}</p>
-          <ul className="mt-5 space-y-2">
-            {t.points.map((p) => (
-              <li key={p} className="flex items-center gap-3 font-medium">
-                <Tick light /> {p}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-7 grid gap-3 sm:flex">
-            <a href="#book" className="btn btn-light">
+          <div className="mt-5 inline-block rounded-2xl bg-white px-4 py-3 text-brand shadow-lg">
+            <p className="flex items-end gap-2 whitespace-nowrap">
+              <span className="t-small pb-1 text-muted">{t.from}</span>
+              <span className="t-price">₹1,500</span>
+              <span className="pb-1 font-semibold">{t.per}</span>
+            </p>
+            <p className="t-small mt-1 text-ok">✓ {t.gst}</p>
+          </div>
+          <div className="mt-6 grid gap-3 sm:flex">
+            <a href="#book" className="btn btn-light shadow-lg">
               <CalendarIcon className="size-5" /> {t.cta1}
             </a>
             <a href={`tel:${BIZ.phone}`} className="btn btn-ghost">
@@ -58,15 +90,78 @@ export function Hero({ lang }: { lang: Lang }) {
             </a>
           </div>
         </div>
-        <Image
-          src="/assets/images/house-completed.jpg"
-          alt={t.imgAlt}
-          width={788}
-          height={1400}
-          priority
-          sizes="(min-width: 768px) 45vw, 100vw"
-          className="aspect-[4/3] w-full rounded-2xl object-cover object-[center_35%] md:aspect-[4/5]"
-        />
+        <div className="rounded-3xl bg-white p-5 text-ink shadow-2xl sm:p-6">
+          <p className="t-h3">{t.plotQ}</p>
+          <p className="t-small muted mt-1 font-normal">{t.plotHint}</p>
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            {PLOT_SIZES.map((p) => (
+              <BookButton key={p} className="chip !min-h-14 text-[1.0625rem] font-semibold" prefill={{ plot: p }}>
+                {p}
+              </BookButton>
+            ))}
+            <BookButton className="chip !min-h-14" prefill={{}}>
+              {t.plotOther}
+            </BookButton>
+          </div>
+          <ul className="mt-5 space-y-2 border-t border-line pt-4">
+            {t.points.map((p) => (
+              <li key={p} className="flex items-center gap-3 font-medium">
+                <Tick /> {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TrustStrip({ lang }: { lang: Lang }) {
+  const items = getDict(lang).trust;
+  return (
+    <div className="wrap relative z-10 -mt-10 md:-mt-12">
+      <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-white shadow-xl md:grid-cols-4">
+        {items.map((it, i) => (
+          <div key={it.l} className={`px-4 py-4 text-center ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+            <p className="text-2xl font-bold text-brand md:text-3xl">{it.v}</p>
+            <p className="t-small muted font-medium">{it.l}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------- services */
+
+export function Services({ lang }: { lang: Lang }) {
+  const t = getDict(lang).services;
+  const icons = { new_house: HomeIcon, renovation: LayersIcon, interior: SofaIcon, commercial: ShopIcon } as const;
+  return (
+    <section className="section">
+      <div className="wrap">
+        <SectionHead title={t.title} sub={t.sub} />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {t.items.map((it) => {
+            const Icon = icons[it.id as keyof typeof icons];
+            return (
+              <BookButton
+                key={it.id}
+                prefill={{ need: it.id }}
+                className="card group flex flex-col items-start p-4 text-left transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg sm:p-5"
+              >
+                <span className="grid size-12 place-items-center rounded-xl bg-brand text-white">
+                  <Icon className="size-6" />
+                </span>
+                <span className="t-h3 mt-3 block">{it.t}</span>
+                <span className="t-small muted mt-1 block font-normal">{it.d}</span>
+                <span className="t-small mt-3 inline-flex items-center gap-1 font-semibold text-brand">
+                  {t.cta} <ArrowIcon className="size-4 transition group-hover:translate-x-0.5" />
+                </span>
+              </BookButton>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -77,109 +172,80 @@ export function Hero({ lang }: { lang: Lang }) {
 export function PackageCards({ lang }: { lang: Lang }) {
   const t = getDict(lang).pkg;
   return (
-    <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
-      {PACKAGES.map((p) => (
-        <article key={p.id} className={`card relative flex flex-col p-6 ${p.popular ? "border-2 border-brand shadow-lg" : ""}`}>
-          {p.popular ? <span className="t-small absolute -top-3 left-6 rounded-full bg-brand px-3 py-0.5 text-white">{t.popular}</span> : null}
-          <h3 className="t-h3">{p.name[lang]}</h3>
-          <p className="muted t-small font-normal">{p.tagline[lang]}</p>
-          <p className="mt-4 text-brand">
-            <span className="t-price">₹{inr(p.rate)}</span> <span className="font-medium">{t.per}</span>
-          </p>
-          <p className="t-small text-ok">✓ {t.taxes}</p>
-          <ul className="mt-5 space-y-2.5">
-            {p.highlights[lang].map((h) => (
-              <li key={h} className="flex gap-3">
-                <Tick /> <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto grid gap-2 pt-6">
-            <BookButton className={`btn ${p.popular ? "btn-primary" : "btn-outline"}`} prefill={{ pkg: p.id }}>
-              {t.choose}
-            </BookButton>
-            <Link href={`${localePath(lang, "/packages")}#spec`} className="btn text-brand underline underline-offset-4">
-              {t.details}
-            </Link>
-          </div>
-        </article>
-      ))}
+    <div className="mx-auto grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
+      {PACKAGES.map((p) => {
+        const dark = Boolean(p.popular);
+        const file = p.pdf.split("/").pop();
+        return (
+          <article
+            key={p.id}
+            className={`relative flex flex-col rounded-3xl p-6 sm:p-7 ${dark ? "bg-gradient-to-br from-brand to-brand-deep text-white shadow-2xl" : "card shadow-md"}`}
+          >
+            {dark ? <span className="t-small absolute -top-3 right-6 rounded-full bg-white px-3 py-1 text-brand shadow">★ {t.popular}</span> : null}
+            <h3 className={`t-h3 ${dark ? "text-white" : ""}`}>{p.name[lang]}</h3>
+            <p className={`t-small font-normal ${dark ? "text-brand-100" : "muted"}`}>{p.tagline[lang]}</p>
+            <p className={`mt-4 ${dark ? "text-white" : "text-brand"}`}>
+              <span className="t-price">₹{inr(p.rate)}</span> <span className="font-medium">{t.per}</span>
+            </p>
+            <p className={`t-small ${dark ? "text-brand-100" : "text-ok"}`}>✓ {t.taxes}</p>
+            <ul className="mt-5 space-y-2.5">
+              {p.highlights[lang].map((h) => (
+                <li key={h} className="flex gap-3">
+                  <Tick light={dark} /> <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            <div className={`mt-6 rounded-2xl p-3 ${dark ? "bg-white/10" : "bg-brand-50"}`}>
+              <p className="t-small mb-2 flex items-center gap-2">
+                <DocIcon className="size-5" /> {t.pdfLabel}
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <a href={p.pdf} target="_blank" rel="noopener" className={`btn !min-h-11 !gap-1.5 !px-2 !py-2 whitespace-nowrap ${dark ? "btn-light" : "btn-outline"}`}>
+                  <EyeIcon className="size-4 shrink-0" /> {t.viewPdf}
+                </a>
+                <a href={p.pdf} download={file} className={`btn !min-h-11 !gap-1.5 !px-2 !py-2 whitespace-nowrap ${dark ? "btn-ghost" : "btn-outline"}`}>
+                  <DownloadIcon className="size-4 shrink-0" /> {t.downloadPdf}
+                </a>
+              </div>
+            </div>
+            <div className="mt-auto pt-5">
+              <BookButton className={`btn w-full ${dark ? "btn-light" : "btn-primary"}`} prefill={{ pkg: p.id }}>
+                <CalendarIcon className="size-5" /> {t.choose}
+              </BookButton>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
 
 export function MarketCompare({ lang }: { lang: Lang }) {
   const t = getDict(lang).pkg;
-  const rows = PACKAGES.map((p) => {
-    const m = MARKET[p.id];
-    return { p, m, save: (m.low - p.rate) * 2000 };
-  });
   return (
-    <div className="card mx-auto mt-8 max-w-4xl overflow-hidden">
-      <h3 className="t-h3 border-b border-line bg-brand-50 px-5 py-3">{t.compareTitle}</h3>
-      <div className="divide-y divide-line">
-        {rows.map(({ p, m, save }) => (
-          <div key={p.id} className="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_1fr_1fr] sm:items-center">
-            <p className="font-semibold">{p.name[lang]}</p>
-            <p className="muted">
-              {t.market}: ₹{inr(m.low)}–{inr(m.high)}
-              <span className="t-small block font-normal">{t.gstExtra}</span>
-            </p>
-            <p className="font-semibold text-brand">
-              {t.ours}: ₹{inr(p.rate)}
-              <span className="t-small block text-ok">
-                {t.gstIncl} · {t.save.replace("{amt}", inr(save))}
-              </span>
-            </p>
-          </div>
-        ))}
-      </div>
-      <p className="t-small muted border-t border-line px-5 py-3 font-normal">{t.compareNote}</p>
-    </div>
-  );
-}
-
-export function SpecTable({ lang }: { lang: Lang }) {
-  const t = getDict(lang).pkg;
-  const [a, b] = PACKAGES;
-  return (
-    <div id="spec" className="mx-auto max-w-5xl scroll-mt-20">
-      {SPEC.map((g) => (
-        <div key={g.title.en} className="mb-6 overflow-hidden rounded-2xl border border-line">
-          <h3 className="t-h3 bg-brand px-4 py-2.5 text-white">{g.title[lang]}</h3>
-          {/* phones: one card per row, two values stacked; wider screens: 3 columns */}
-          <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] bg-brand-50 px-4 py-2 font-semibold md:grid">
-            <span>{t.item}</span>
-            <span>
-              {a.name[lang]} · ₹{inr(a.rate)}
-            </span>
-            <span>
-              {b.name[lang]} · ₹{inr(b.rate)}
-            </span>
-          </div>
-          <dl className="divide-y divide-line">
-            {g.rows.map((r) => (
-              <div key={r.item.en} className="grid gap-1 px-4 py-3 md:grid-cols-[1fr_1.3fr_1.3fr] md:gap-4">
-                <dt className="font-semibold">{r.item[lang]}</dt>
-                <dd>
-                  <span className="t-small muted md:hidden">
-                    {a.name[lang]} ₹{inr(a.rate)}:{" "}
-                  </span>
-                  {r.standard[lang]}
-                </dd>
-                <dd className="font-medium text-brand">
-                  <span className="t-small muted md:hidden">
-                    {b.name[lang]} ₹{inr(b.rate)}:{" "}
-                  </span>
-                  {r.premium[lang]}
-                </dd>
+    <div className="mx-auto mt-8 max-w-4xl">
+      <h3 className="t-h3 mb-3 text-center">{t.compareTitle}</h3>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {PACKAGES.map((p) => {
+          const m = MARKET[p.id];
+          const save = (m.low - p.rate) * 2000;
+          return (
+            <div key={p.id} className="card flex items-center justify-between gap-3 p-4">
+              <div>
+                <p className="font-semibold">{p.name[lang]}</p>
+                <p className="t-small muted font-normal">
+                  {t.market}: <s>₹{inr(m.low)}–{inr(m.high)}</s> <span className="block">{t.gstExtra}</span>
+                </p>
               </div>
-            ))}
-          </dl>
-        </div>
-      ))}
-      <p className="t-small muted font-normal">{t.legend}</p>
-      <p className="t-small muted mt-1 font-normal">{t.note}</p>
+              <div className="text-right">
+                <p className="text-xl font-bold text-brand">₹{inr(p.rate)}</p>
+                <p className="t-small text-ok">{t.save.replace("{amt}", inr(save))}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <p className="t-small muted mt-3 text-center font-normal">{t.compareNote}</p>
     </div>
   );
 }
@@ -232,9 +298,12 @@ function DesignCard({ d, lang, priority = false }: { d: Design; lang: Lang; prio
         className="aspect-[4/3] w-full object-cover"
       />
       <div className="flex flex-1 flex-col p-5">
+        <p className="t-small mb-1 inline-flex w-fit rounded-md bg-brand-50 px-2 py-0.5 text-brand">
+          {d.width}×{d.depth} · {floorsLabel(d.floors)}
+        </p>
         <h3 className="t-h3">{d.title[lang]}</h3>
-        <p className="muted t-small mt-1 font-normal">
-          {t.plot} {d.width}×{d.depth} · {floorsLabel(d.floors)} · {t.approx} ₹{lakh(e.low).replace(/\.\d$/, "")}–{lakh(e.high).replace(/\.\d$/, "")}L
+        <p className="mt-1 font-semibold text-brand">
+          {t.approx} ₹{lakh(e.low).replace(/\.\d$/, "")}–{lakh(e.high).replace(/\.\d$/, "")} lakh
         </p>
         <div className="mt-auto pt-4">
           <BookButton className="btn btn-outline w-full" prefill={{ design: d.slug, designLabel: label }}>
@@ -251,11 +320,25 @@ export function DesignGrid({ lang, limit }: { lang: Lang; limit?: number }) {
   const list = limit ? DESIGNS.slice(0, limit) : DESIGNS;
   return (
     <div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((d, i) => (
-          <DesignCard key={d.slug} d={d} lang={lang} priority={!limit && i < 2} />
-        ))}
-      </div>
+      {limit ? (
+        <>
+          {/* phones: swipe sideways; bigger screens: 3 across */}
+          <div className="-mx-[1.125rem] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[1.125rem] pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+            {list.map((d) => (
+              <div key={d.slug} className="w-[82%] shrink-0 snap-center sm:w-auto">
+                <DesignCard d={d} lang={lang} />
+              </div>
+            ))}
+          </div>
+          <p className="t-small muted mt-1 text-center font-normal sm:hidden">{t.swipe}</p>
+        </>
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((d, i) => (
+            <DesignCard key={d.slug} d={d} lang={lang} priority={i < 2} />
+          ))}
+        </div>
+      )}
       <p className="t-small muted mt-5 text-center font-normal">{t.note}</p>
       {limit ? (
         <div className="mt-6 text-center">
@@ -353,11 +436,12 @@ export function Process({ lang }: { lang: Lang }) {
     <section id="process" className="section section-tint">
       <div className="wrap">
         <SectionHead title={t.title} />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative grid gap-4 lg:grid-cols-4">
+          <span aria-hidden="true" className="absolute left-[1.6rem] top-6 bottom-6 w-0.5 bg-brand-100 lg:left-6 lg:right-6 lg:top-[1.6rem] lg:bottom-auto lg:h-0.5 lg:w-auto" />
           {t.steps.map((s, i) => (
-            <li key={s.t} className="card flex gap-4 p-5 lg:flex-col">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-lg font-bold text-white">{i + 1}</span>
-              <div>
+            <li key={s.t} className="relative flex gap-4 lg:flex-col">
+              <span className="z-10 grid size-[3.25rem] shrink-0 place-items-center rounded-full border-4 border-brand-50 bg-brand text-xl font-bold text-white shadow">{i + 1}</span>
+              <div className="card flex-1 p-4">
                 <h3 className="t-h3">{s.t}</h3>
                 <p className="muted mt-1">{s.d}</p>
               </div>
@@ -483,11 +567,16 @@ export function Contact({ lang }: { lang: Lang }) {
   return (
     <section id="contact" className="section">
       <div className="wrap max-w-4xl">
-        <div className="rounded-3xl bg-brand p-6 text-center text-white sm:p-10">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-brand-deep p-6 text-center text-white shadow-xl sm:p-10">
+          <Image src="/designs/villa-g2-30x50.jpg" alt="" fill sizes="(min-width: 1024px) 56rem, 100vw" className="-z-20 object-cover" />
+          <div className="absolute inset-0 -z-10 bg-brand-deep/85" />
           <h2 className="t-h2 text-white">{d.final.title}</h2>
           <p className="mt-2 text-brand-100">{d.final.sub}</p>
-          <div className="mx-auto mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
-            <a href={`tel:${BIZ.phone}`} className="btn btn-light">
+          <div className="mx-auto mt-6 grid max-w-2xl gap-3 sm:grid-cols-3">
+            <a href="#book" className="btn btn-light">
+              <CalendarIcon className="size-5" /> {d.bookShort}
+            </a>
+            <a href={`tel:${BIZ.phone}`} className="btn btn-ghost">
               <PhoneIcon className="size-5" /> {d.callNow}
             </a>
             <a href={waLink(d.form.waIntro)} target="_blank" rel="noopener" className="btn btn-wa">

@@ -103,6 +103,9 @@ export interface Prefill {
   designLabel?: string;
   estimate?: string;
   pkg?: string;
+  /** "new_house" | "renovation" | "interior" | "commercial" */
+  need?: string;
+  plot?: string;
 }
 
 /** Fills the booking form (design chosen / estimate) and scrolls to it. */

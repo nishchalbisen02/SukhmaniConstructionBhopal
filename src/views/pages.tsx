@@ -15,7 +15,8 @@ import {
   Process,
   SectionHead,
   Sketches,
-  SpecTable,
+  TrustStrip,
+  Services,
   Why,
   Work,
 } from "@/components/Sections";
@@ -47,7 +48,7 @@ function PageHeader({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-const home = (lang: Lang) => ({ name: lang === "hi" ? "होम" : "Home", path: "/" });
+const home = (lang: Lang) => ({ name: "Home", path: "/" });
 
 /* ================================================================= home */
 
@@ -58,11 +59,11 @@ export function homeMetadata(lang: Lang): Metadata {
     absoluteTitle: true,
     title:
       lang === "hi"
-        ? "भोपाल में घर निर्माण ₹1,500/वर्गफुट से | बिना एडवांस | सुखमणि कंस्ट्रक्शन"
+        ? "Bhopal me Ghar Banwayein ₹1,500/sq.ft se | Bina Advance | Sukhmani Construction"
         : "House Construction in Bhopal from ₹1,500/sq.ft | No Advance | Sukhmani Construction",
     description:
       lang === "hi"
-        ? "भोपाल में अपना घर बनवाएं — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त 2D नक्शा व 3D डिज़ाइन। सिर्फ़ नाम और नंबर से मुफ़्त कंसल्टेशन बुक करें।"
+        ? "Bhopal me apna ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, koi advance nahi, branded material, free 2D naksha aur 3D design. Sirf naam aur number se free consultation book karein."
         : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, branded material, free 2D plan & 3D design. Book a free consultation with just your name and number.",
   });
 }
@@ -73,22 +74,24 @@ export function HomePage({ lang }: { lang: Lang }) {
     <SiteShell lang={lang} path="/">
       <JsonLd data={[businessJsonLd(lang), websiteJsonLd(lang), faqJsonLd(FAQS[lang])]} />
       <Hero lang={lang} />
-      <section id="packages" className="section scroll-mt-16">
+      <TrustStrip lang={lang} />
+      <Services lang={lang} />
+      <section id="packages" className="section section-tint scroll-mt-16">
         <div className="wrap">
           <SectionHead title={t.pkg.title} sub={t.pkg.sub} />
           <PackageCards lang={lang} />
           <MarketCompare lang={lang} />
         </div>
       </section>
-      <BookingSection lang={lang} />
-      <Why lang={lang} />
-      <Process lang={lang} />
       <section className="section">
         <div className="wrap">
           <SectionHead title={t.designs.title} sub={t.designs.sub} />
-          <DesignGrid lang={lang} limit={3} />
+          <DesignGrid lang={lang} limit={6} />
         </div>
       </section>
+      <BookingSection lang={lang} />
+      <Process lang={lang} />
+      <Why lang={lang} />
       <div className="section-tint">
         <FaqList lang={lang} items={FAQS[lang].slice(0, 6)} />
       </div>
@@ -105,7 +108,7 @@ export function packagesMetadata(lang: Lang): Metadata {
     lang,
     path: "/packages",
     absoluteTitle: true,
-    title: lang === "hi" ? `${t.pageTitle} — ₹1,500 और ₹1,900 | सुखमणि` : `${t.pageTitle} — ₹1,500 & ₹1,900 | Sukhmani`,
+    title: `${t.pageTitle} — ₹1,500 & ₹1,900 | Sukhmani`,
     description: t.pageSub,
   });
 }
@@ -123,12 +126,7 @@ export function PackagesPage({ lang }: { lang: Lang }) {
           <MarketCompare lang={lang} />
         </div>
       </section>
-      <section className="section section-tint">
-        <div className="wrap">
-          <SectionHead title={lang === "hi" ? "पूरी मटेरियल लिस्ट" : "Full material list"} sub={t.taxes} />
-          <SpecTable lang={lang} />
-        </div>
-      </section>
+      <p className="wrap t-small muted -mt-6 mb-10 max-w-3xl text-center font-normal">{t.note}</p>
       <FaqList lang={lang} items={faqs} />
       <BookingSection lang={lang} />
     </SiteShell>
@@ -142,7 +140,7 @@ export function designsMetadata(lang: Lang): Metadata {
   return pageMetadata({
     lang,
     path: "/designs",
-    title: lang === "hi" ? `${t.pageTitle} | सुखमणि कंस्ट्रक्शन` : `${t.pageTitle} | Sukhmani Construction`,
+    title: `${t.pageTitle} | Sukhmani Construction`,
     description: t.pageSub,
     absoluteTitle: true,
   });
@@ -190,7 +188,7 @@ export function costMetadata(lang: Lang): Metadata {
   return pageMetadata({
     lang,
     path: "/cost-calculator",
-    title: lang === "hi" ? `${t.pageTitle} (2026) | सुखमणि` : `${t.pageTitle} (2026) | Sukhmani`,
+    title: `${t.pageTitle} (2026) | Sukhmani`,
     description: t.pageSub,
     absoluteTitle: true,
   });
@@ -250,21 +248,21 @@ const PRIVACY: Record<Lang, { title: string; updated: string; body: [string, str
     ],
   },
   hi: {
-    title: "प्राइवेसी पॉलिसी",
-    updated: "अंतिम अपडेट: 6 दिसंबर 2026",
+    title: "Privacy Policy",
+    updated: "Last update: 7 December 2026",
     body: [
-      ["हम कौन हैं", `${BIZ.legalName} (सुखमणि कंस्ट्रक्शन), ${BIZ.street}, भोपाल ${BIZ.postalCode}। फ़ोन ${BIZ.phoneDisplay}।`],
+      ["Hum kaun hain", `${BIZ.legalName} (Sukhmani Construction), ${BIZ.street}, Bhopal ${BIZ.postalCode}. Phone ${BIZ.phoneDisplay}.`],
       [
-        "हम क्या जानकारी लेते हैं",
-        "कंसल्टेशन बुक करते समय आप जो लिखते हैं: नाम, मोबाइल नंबर और — केवल अगर आप चाहें — पैकेज, ईमेल, प्लॉट साइज़, जगह, पसंदीदा दिन/समय और संदेश। हम यह भी दर्ज करते हैं कि आप किस पेज से और कैसे (जैसे गूगल या व्हाट्सएप) हमारी वेबसाइट पर आए।",
+        "Hum kya jaankari lete hain",
+        "Consultation book karte samay aap jo likhte hain: naam, mobile number aur — sirf agar aap chahein — package, email, plot size, area, pasand ka din/time aur message. Hum yeh bhi note karte hain ki aap kis page se aur kaise (jaise Google ya WhatsApp) hamari website par aaye.",
       ],
-      ["क्यों लेते हैं", "सिर्फ़ आपको कॉल करने, साइट विज़िट तय करने और कोटेशन बनाने के लिए। हम आपकी जानकारी किसी को बेचते या मार्केटिंग के लिए नहीं देते।"],
+      ["Kyun lete hain", "Sirf aapko call karne, site visit tay karne aur quotation banane ke liye. Hum aapki jaankari kisi ko bechte ya marketing ke liye nahi dete."],
       [
-        "वेबसाइट एनालिटिक्स",
-        "हम Google Analytics, Microsoft Clarity और Vercel Analytics से समझते हैं कि लोग वेबसाइट कैसे इस्तेमाल करते हैं (कौन से पेज, कौन सा डिवाइस, लगभग शहर)। ये कुकीज़ इस्तेमाल कर सकते हैं। फॉर्म में लिखा आपका नाम या नंबर इन्हें नहीं जाता।",
+        "Website analytics",
+        "Hum Google Analytics, Microsoft Clarity aur Vercel Analytics se samajhte hain ki log website kaise use karte hain (kaun se page, kaun sa device, lagbhag shehar). Ye cookies use kar sakte hain. Form me likha aapka naam ya number inhe nahi jaata.",
       ],
-      ["कितने समय तक रखते हैं", "पूछताछ की जानकारी अधिकतम 3 साल तक, या आपके कहने पर पहले हटा देते हैं।"],
-      ["आपके अधिकार", `आप कभी भी अपनी जानकारी देखने, सुधारने या हटाने के लिए कह सकते हैं — ${BIZ.phoneDisplay} पर कॉल करें या व्हाट्सएप करें।`],
+      ["Kitne samay tak rakhte hain", "Enquiry ki jaankari zyada se zyada 3 saal tak, ya aapke kehne par pehle hata dete hain."],
+      ["Aapke adhikaar", `Aap kabhi bhi apni jaankari dekhne, sudhaarne ya hataane ke liye keh sakte hain — ${BIZ.phoneDisplay} par call karein ya WhatsApp karein.`],
     ],
   },
 };
@@ -273,8 +271,8 @@ export function privacyMetadata(lang: Lang): Metadata {
   return pageMetadata({
     lang,
     path: "/privacy",
-    title: `${PRIVACY[lang].title} | ${lang === "hi" ? "सुखमणि कंस्ट्रक्शन" : "Sukhmani Construction"}`,
-    description: lang === "hi" ? "सुखमणि कंस्ट्रक्शन आपकी जानकारी कैसे इस्तेमाल और सुरक्षित करता है।" : "How Sukhmani Construction uses and protects your details.",
+    title: `${PRIVACY[lang].title} | Sukhmani Construction`,
+    description: lang === "hi" ? "Sukhmani Construction aapki jaankari kaise use aur surakshit karta hai." : "How Sukhmani Construction uses and protects your details.",
     absoluteTitle: true,
   });
 }

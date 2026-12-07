@@ -47,7 +47,7 @@ export function businessJsonLd(lang: Lang) {
     slogan: BIZ.slogan,
     description:
       lang === "hi"
-        ? "भोपाल में घर निर्माण — ₹1,500 और ₹1,900 प्रति वर्गफुट पैकेज, सारे टैक्स शामिल, कोई एडवांस नहीं, ब्रांडेड मटेरियल, मुफ़्त कंसल्टेशन।"
+        ? "Bhopal me ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, koi advance nahi, branded material, free consultation."
         : "House construction company in Bhopal — ₹1,500 (Standard) and ₹1,900 (Premium) per sq.ft packages with all taxes included, zero advance (Pehle Kaam, Phir Daam), branded material, free consultation, 2D plan and 3D design.",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon.png`,

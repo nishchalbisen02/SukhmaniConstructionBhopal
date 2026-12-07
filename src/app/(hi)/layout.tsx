@@ -11,7 +11,7 @@ export const viewport: Viewport = { themeColor: "#024d87", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hi" className={poppins.variable}>
+    <html lang="hi-Latn" className={poppins.variable}>
       <body className="font-sans">
         {children}
         <Tracker lang="hi" />

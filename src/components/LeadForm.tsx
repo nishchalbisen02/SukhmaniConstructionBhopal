@@ -56,7 +56,7 @@ export default function LeadForm({ lang, t }: { lang: Lang; t: Dict["form"] }) {
 
   useEffect(() => {
     startedAt.current = Date.now();
-    const locale = lang === "hi" ? "hi-IN" : "en-IN";
+    const locale = "en-IN";
     const list: Day[] = [];
     for (let i = 0; i < 7; i++) {
       const d = new Date();
@@ -71,6 +71,8 @@ export default function LeadForm({ lang, t }: { lang: Lang; t: Dict["form"] }) {
       if (detail.design) setDesign({ slug: detail.design, label: detail.designLabel || detail.design });
       if (detail.estimate) setEstimate(detail.estimate);
       if (detail.pkg) setPkg(detail.pkg);
+      if (detail.need && detail.need in t.needs) setNeed(detail.need as Need);
+      if (detail.plot) setPlot(detail.plot);
       setStatus((s) => (s === "done" ? "idle" : s));
       window.setTimeout(() => {
         if (nameRef.current && !nameRef.current.value) nameRef.current.focus({ preventScroll: true });
@@ -78,7 +80,7 @@ export default function LeadForm({ lang, t }: { lang: Lang; t: Dict["form"] }) {
     };
     window.addEventListener("sk:prefill", onPrefill);
     return () => window.removeEventListener("sk:prefill", onPrefill);
-  }, [lang, t.today, t.tomorrow]);
+  }, [lang, t.today, t.tomorrow, t.needs]);
 
   const dayLabel = days.find((d) => d.value === day)?.label || day;
   const when = [day && dayLabel, slot && t.slots[slot]].filter(Boolean).join(", ");
@@ -237,14 +239,40 @@ export default function LeadForm({ lang, t }: { lang: Lang; t: Dict["form"] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card relative p-5 shadow-lg sm:p-8" aria-labelledby={`${uid}-title`}>
-      <h2 id={`${uid}-title`} className="t-h2">
-        {t.title}
-      </h2>
-      <p className="muted mt-1">{t.sub}</p>
+    <form onSubmit={onSubmit} noValidate className="card relative overflow-hidden shadow-xl" aria-labelledby={`${uid}-title`}>
+      <div className="bg-gradient-to-br from-brand to-brand-deep px-5 py-6 text-white sm:px-8">
+        <h2 id={`${uid}-title`} className="t-h2 text-white">
+          {t.title}
+        </h2>
+        <p className="mt-1 text-brand-100">{t.sub}</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+          {t.perks.map((p) => (
+            <li key={p} className="t-small flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2">
+              <CheckIcon className="size-4 shrink-0" /> {p}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="p-5 sm:p-8 sm:pt-6">
 
-      {design || estimate ? (
-        <div className="mt-4 space-y-2">
+      {design || estimate || (!more && (plot || need)) ? (
+        <div className="space-y-2">
+          {!more && need ? (
+            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 t-small font-normal">
+              <span className="font-semibold">{t.need}</span> {t.needs[need]}
+              <button type="button" onClick={() => setNeed("")} className="ml-auto font-semibold text-brand underline">
+                {t.remove}
+              </button>
+            </p>
+          ) : null}
+          {!more && plot ? (
+            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 t-small font-normal">
+              <span className="font-semibold">{t.plot}:</span> {plot}
+              <button type="button" onClick={() => setPlot("")} className="ml-auto font-semibold text-brand underline">
+                {t.remove}
+              </button>
+            </p>
+          ) : null}
           {design ? (
             <p className="flex flex-wrap items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 t-small font-normal">
               <span className="font-semibold">{t.design}</span> {design.label}
@@ -453,6 +481,7 @@ export default function LeadForm({ lang, t }: { lang: Lang; t: Dict["form"] }) {
             {t.privacy}
           </a>
         </p>
+      </div>
       </div>
     </form>
   );

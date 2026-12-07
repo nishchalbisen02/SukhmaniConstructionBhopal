@@ -8,12 +8,12 @@ import { login, logout, saveLead } from "./actions";
 export const dynamic = "force-dynamic";
 
 const STATUS_LABEL: Record<LeadStatus, string> = {
-  new: "New / नया",
-  contacted: "Called / बात हुई",
-  visit_booked: "Visit fixed / विज़िट तय",
-  visit_done: "Visit done / विज़िट हुई",
-  won: "Order won / काम मिला",
-  lost: "Not interested / नहीं",
+  new: "New / Naya",
+  contacted: "Called / Baat hui",
+  visit_booked: "Visit fixed / Visit tay",
+  visit_done: "Visit done / Visit hui",
+  won: "Order won / Kaam mila",
+  lost: "Not interested / Nahi",
 };
 const STATUS_COLOR: Record<LeadStatus, string> = {
   new: "bg-amber-100 text-amber-900",

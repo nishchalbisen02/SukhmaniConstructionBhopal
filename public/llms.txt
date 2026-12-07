@@ -24,7 +24,7 @@
 
 ## Pages
 - [Home](https://sukhmaniconstruction.com/): services, packages, process, FAQ, contact
-- [Packages & rates](https://sukhmaniconstruction.com/packages): ₹1,500 vs ₹1,900 item-by-item material list
+- [Packages & rates](https://sukhmaniconstruction.com/packages): ₹1,500 vs ₹1,900 packages, full material list PDFs: https://sukhmaniconstruction.com/pdf/sukhmani-standard-1500.pdf and https://sukhmaniconstruction.com/pdf/sukhmani-premium-1900.pdf
 - [3D house elevation designs for Bhopal plots](https://sukhmaniconstruction.com/designs): 20×30, 25×40, 30×40, 30×50, 40×60 plot design ideas and sample 2D floor plans
 - [House construction cost calculator — Bhopal](https://sukhmaniconstruction.com/cost-calculator): approximate cost by plot size and floors
-- [Hindi website / हिंदी](https://sukhmaniconstruction.com/hi)
+- [Hinglish website](https://sukhmaniconstruction.com/hi)

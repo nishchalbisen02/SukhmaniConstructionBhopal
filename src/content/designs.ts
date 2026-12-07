@@ -18,10 +18,10 @@ export const DESIGNS: Design[] = [
     width: 20,
     depth: 30,
     floors: 2,
-    title: { en: "Modern G+1 home", hi: "मॉडर्न G+1 घर" },
+    title: { en: "Modern G+1 home", hi: "Modern G+1 ghar" },
     features: {
       en: ["Car parking under the house", "Glass-railing balcony", "Wooden louvers on the front"],
-      hi: ["घर के नीचे कार पार्किंग", "कांच की रेलिंग वाली बालकनी", "सामने लकड़ी की पट्टियां"],
+      hi: ["Ghar ke neeche car parking", "Glass railing wali balcony", "Saamne wooden louvers"],
     },
   },
   {
@@ -30,10 +30,10 @@ export const DESIGNS: Design[] = [
     width: 30,
     depth: 40,
     floors: 2,
-    title: { en: "Contemporary duplex", hi: "कंटेम्परेरी डुप्लेक्स" },
+    title: { en: "Contemporary duplex", hi: "Contemporary duplex" },
     features: {
       en: ["Stone cladding front", "Terrace garden", "Covered car porch"],
-      hi: ["पत्थर की क्लैडिंग वाला फ्रंट", "छत पर बगीचा", "ढका हुआ कार पोर्च"],
+      hi: ["Stone cladding wala front", "Chhat par garden", "Covered car porch"],
     },
   },
   {
@@ -42,10 +42,10 @@ export const DESIGNS: Design[] = [
     width: 30,
     depth: 50,
     floors: 3,
-    title: { en: "Modern G+2 villa", hi: "मॉडर्न G+2 विला" },
+    title: { en: "Modern G+2 villa", hi: "Modern G+2 villa" },
     features: {
       en: ["Parking for 2 cars", "Balconies on every floor", "Rooftop pergola"],
-      hi: ["2 कार की पार्किंग", "हर मंज़िल पर बालकनी", "छत पर पर्गोला"],
+      hi: ["2 car ki parking", "Har floor par balcony", "Chhat par pergola"],
     },
   },
   {
@@ -54,10 +54,10 @@ export const DESIGNS: Design[] = [
     width: 25,
     depth: 40,
     floors: 2,
-    title: { en: "Budget family home", hi: "बजट फैमिली घर" },
+    title: { en: "Budget family home", hi: "Budget family ghar" },
     features: {
       en: ["Simple, strong and neat", "Low maintenance", "Front balcony"],
-      hi: ["सरल, मज़बूत और साफ़-सुथरा", "कम रखरखाव", "सामने बालकनी"],
+      hi: ["Simple, mazboot aur saaf-suthra", "Kam maintenance", "Saamne balcony"],
     },
   },
   {
@@ -66,10 +66,10 @@ export const DESIGNS: Design[] = [
     width: 30,
     depth: 40,
     floors: 2,
-    title: { en: "Traditional-modern fusion", hi: "पारंपरिक-मॉडर्न मेल" },
+    title: { en: "Traditional-modern fusion", hi: "Traditional + modern fusion" },
     features: {
       en: ["Sandstone look with jaali", "Arched windows", "Jharokha balcony"],
-      hi: ["जाली के साथ पत्थर का लुक", "मेहराबदार खिड़कियां", "झरोखा बालकनी"],
+      hi: ["Jaali ke saath stone look", "Arch wali khidkiyan", "Jharokha balcony"],
     },
   },
   {
@@ -78,10 +78,10 @@ export const DESIGNS: Design[] = [
     width: 40,
     depth: 40,
     floors: 2,
-    title: { en: "Twin row houses", hi: "ट्विन रो हाउस" },
+    title: { en: "Twin row houses", hi: "Twin row house" },
     features: {
       en: ["Two homes on one plot", "Separate parking for each", "Wooden pergola terraces"],
-      hi: ["एक प्लॉट पर दो घर", "दोनों की अलग पार्किंग", "लकड़ी के पर्गोला वाली छत"],
+      hi: ["Ek plot par do ghar", "Dono ki alag parking", "Wooden pergola wali chhat"],
     },
   },
   {
@@ -90,10 +90,10 @@ export const DESIGNS: Design[] = [
     width: 30,
     depth: 50,
     floors: 3,
-    title: { en: "Shops + rental flats", hi: "दुकानें + किराये के फ्लैट" },
+    title: { en: "Shops + rental flats", hi: "Dukaan + kiraye ke flat" },
     features: {
       en: ["2 shops on the ground floor", "Family flats above", "Monthly rental income"],
-      hi: ["ग्राउंड फ्लोर पर 2 दुकानें", "ऊपर फैमिली फ्लैट", "हर महीने किराये की आमदनी"],
+      hi: ["Ground floor par 2 dukaan", "Upar family flat", "Har mahine kiraye ki income"],
     },
   },
   {
@@ -102,10 +102,10 @@ export const DESIGNS: Design[] = [
     width: 40,
     depth: 60,
     floors: 2,
-    title: { en: "Luxury corner bungalow", hi: "लग्ज़री कॉर्नर बंगला" },
+    title: { en: "Luxury corner bungalow", hi: "Luxury corner bungalow" },
     features: {
       en: ["Double-height glass entrance", "Wrap-around balconies", "Landscaped garden"],
-      hi: ["डबल-हाइट कांच का प्रवेश", "चारों ओर बालकनी", "सजा हुआ बगीचा"],
+      hi: ["Double-height glass entrance", "Chaaron taraf balcony", "Sundar landscaped garden"],
     },
   },
 ];
