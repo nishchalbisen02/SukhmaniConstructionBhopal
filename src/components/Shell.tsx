@@ -13,24 +13,31 @@ export function JsonLd({ data }: { data: object | object[] }) {
   );
 }
 
-/** Blue + white logo (house mark like the quotation letterhead). No yellow. */
+/** Sukhmani logo mark (house + S), traced from the owner's letterhead. Blue + white only — no yellow. */
+const MARK_VIEWBOX = "0 0 84.9 100.0";
+const MARK_PATH =
+  "M82.0 46.9 L68.3 46.9 L66.1 47.4 L63.6 48.5 L61.3 50.6 L60.7 51.5 L59.8 54.0 L59.8 58.1 L60.4 60.2 L61.5 62.1 L62.8 63.5 L64.4 64.5 L65.7 65.1 L68.0 65.6 L74.0 65.6 L76.1 65.0 L78.3 63.8 L80.1 61.9 L81.5 59.5 L82.1 57.2Z M42.4 0.0 L41.4 0.3 L39.8 1.8 L39.1 2.0 L28.4 10.1 L26.3 11.5 L8.0 25.2 L6.4 26.1 L0.2 31.0 L0.0 32.6 L0.8 33.6 L2.3 34.1 L2.6 34.4 L2.3 99.2 L3.1 99.8 L71.1 99.8 L73.1 99.4 L74.8 98.6 L77.2 96.9 L79.1 95.1 L81.2 91.7 L82.1 88.2 L82.1 85.5 L81.7 83.2 L79.8 79.2 L77.4 76.5 L75.1 74.8 L71.1 72.6 L62.4 69.0 L58.7 66.4 L56.1 63.1 L54.9 60.6 L54.3 57.8 L54.3 54.9 L54.9 51.8 L56.6 48.0 L59.0 45.3 L62.2 43.1 L64.8 42.0 L68.7 41.4 L82.0 41.4 L82.3 34.3 L82.6 33.9 L83.8 33.6 L84.6 32.7 L84.6 30.7Z";
+
+export function LogoMark({ className = "", color = "#024d87" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox={MARK_VIEWBOX} className={className} aria-hidden="true">
+      <path fill={color} fillRule="evenodd" d={MARK_PATH} />
+    </svg>
+  );
+}
+
 export function Logo({ light = false }: { light?: boolean }) {
   const main = light ? "#ffffff" : "#024d87";
   const sub = light ? "#d6e6f4" : "#4e6175";
   return (
     <span className="inline-flex items-center gap-2">
-      <svg viewBox="0 0 40 40" className="size-9 shrink-0 sm:size-10" aria-hidden="true">
-        <rect width="40" height="40" rx="9" fill={light ? "#ffffff" : "#024d87"} />
-        <path d="M8 19 20 9l12 10" fill="none" stroke={light ? "#024d87" : "#fff"} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="13" y="18" width="14" height="13" rx="1" fill="none" stroke={light ? "#024d87" : "#fff"} strokeWidth="2.4" />
-        <path d="M17 22h2v2h-2zM21 22h2v2h-2zM17 26h2v2h-2zM21 26h2v5h-2z" fill={light ? "#024d87" : "#fff"} />
-      </svg>
+      <LogoMark className="h-10 w-auto shrink-0 sm:h-11" color={main} />
       <span className="leading-none">
-        <span className="block text-[1.0625rem] font-bold tracking-wide sm:text-[1.125rem]" style={{ color: main }}>
+        <span className="block text-[1.1875rem] font-bold tracking-wide sm:text-[1.3125rem]" style={{ color: main }}>
           SUKHMANI
         </span>
-        <span className="mt-0.5 block text-[0.625rem] font-medium tracking-[0.04em] max-[350px]:hidden sm:text-[0.6875rem] sm:tracking-[0.1em]" style={{ color: sub }}>
-          CONSTRUCTION · BHOPAL
+        <span className="mt-0.5 block text-[0.625rem] font-medium tracking-[0.12em] max-[350px]:hidden sm:text-[0.6875rem] sm:tracking-[0.18em]" style={{ color: sub }}>
+          CONSTRUCTION BHOPAL
         </span>
       </span>
     </span>
