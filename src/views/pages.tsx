@@ -62,8 +62,8 @@ export function homeMetadata(lang: Lang): Metadata {
     absoluteTitle: true,
     title:
       lang === "hi"
-        ? "Bhopal me Ghar Banwayein ₹1,500/sq.ft se | Bina Advance | Sukhmani Construction"
-        : "House Construction in Bhopal from ₹1,500/sq.ft | No Advance | Sukhmani Construction",
+        ? "Bhopal me Ghar ₹1,500/sq.ft se | 100% Vastu | 0 Advance | Sukhmani Construction"
+        : "House Construction Bhopal ₹1,500/sq.ft | 100% Vastu | 0 Advance | Sukhmani",
     description:
       lang === "hi"
         ? "Bhopal me apna ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, 0 advance ke saath kaam start, 100% Vastu ke according, branded material, free 2D + 3D design. Sirf naam aur number se free consultation book karein."
