@@ -17,6 +17,7 @@ import {
   Sketches,
   TrustStrip,
   PayStages,
+  TeamTrust,
   BannerShowcase,
   Services,
   Why,
@@ -77,6 +78,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <JsonLd data={[businessJsonLd(lang), websiteJsonLd(lang), faqJsonLd(FAQS[lang])]} />
       <Hero lang={lang} />
       <TrustStrip lang={lang} />
+      <TeamTrust lang={lang} />
       <PayStages lang={lang} />
       <Services lang={lang} />
       <BannerShowcase lang={lang} />

@@ -188,6 +188,65 @@ export function TrustStrip({ lang }: { lang: Lang }) {
   );
 }
 
+/* ------------------------------------------------------- team / owner trust */
+
+export function TeamTrust({ lang }: { lang: Lang }) {
+  const t = getDict(lang).team;
+  const icons = ["structure_design", "new_house", "neev", "dhaancha"];
+  return (
+    <section className="section bg-white">
+      <div className="wrap">
+        <div className="overflow-hidden rounded-3xl border-2 border-brand shadow-xl md:grid md:grid-cols-[0.85fr_1.15fr]">
+          <div className="relative bg-brand-50">
+            <Image src="/team/owner.jpg" alt={t.photoAlt} width={652} height={815} sizes="(min-width: 768px) 420px, 100vw" className="h-[26rem] w-full object-cover object-top md:h-full" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-deep/95 via-brand-deep/70 to-transparent p-5 pt-16 text-white">
+              <p className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold">{t.since}</p>
+              <p className="mt-2 text-lg font-bold">{t.role}</p>
+            </div>
+          </div>
+          <div className="bg-white p-5 sm:p-8">
+            <p className="text-[1.0625rem] italic text-muted">{t.intro}</p>
+            <h2 className="mt-2 text-[1.75rem] font-extrabold leading-tight text-brand sm:text-4xl">{t.title}</h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {t.roles.map((r, i) => (
+                <li key={r.t} className="flex items-start gap-3 rounded-2xl border border-line p-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full border-[3px] border-accent text-brand">
+                    <LineIcon name={icons[i]} className="size-6" />
+                  </span>
+                  <span>
+                    <span className="block font-bold text-brand">{r.t}</span>
+                    <span className="t-small block text-muted">{r.d}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 rounded-2xl bg-accent px-4 py-3 text-center text-lg font-extrabold text-white">🔥 {t.noAdvance}</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl bg-brand p-4 text-white">
+                <p className="font-extrabold">💎 {t.freeTitle}</p>
+                <p className="t-small mt-1 text-brand-100">{t.freeText}</p>
+              </div>
+              <div className="rounded-2xl border-2 border-brand p-4">
+                <p className="font-extrabold text-brand">🏗️ {t.materialTitle}</p>
+                <p className="t-small mt-1 text-muted">{t.materialText}</p>
+              </div>
+            </div>
+            <p className="mt-5 border-l-4 border-accent pl-4 text-[1.0625rem] font-semibold text-ink">{t.closing}</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <a href="#book" className="btn btn-red">
+                <CalendarIcon className="size-5" /> {getDict(lang).hero.cta1}
+              </a>
+              <a href={`tel:${BIZ.phone}`} className="btn btn-outline">
+                <PhoneIcon className="size-5" /> {BIZ.phoneDisplay}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------- pay after each stage */
 
 export function PayStages({ lang }: { lang: Lang }) {
