@@ -16,6 +16,8 @@ import {
   SectionHead,
   Sketches,
   TrustStrip,
+  PayStages,
+  BannerShowcase,
   Services,
   Why,
   Work,
@@ -63,8 +65,8 @@ export function homeMetadata(lang: Lang): Metadata {
         : "House Construction in Bhopal from ₹1,500/sq.ft | No Advance | Sukhmani Construction",
     description:
       lang === "hi"
-        ? "Bhopal me apna ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, koi advance nahi, branded material, free 2D naksha aur 3D design. Sirf naam aur number se free consultation book karein."
-        : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, branded material, free 2D plan & 3D design. Book a free consultation with just your name and number.",
+        ? "Bhopal me apna ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, 0 advance ke saath kaam start, 100% Vastu ke according, branded material, free 2D + 3D design. Sirf naam aur number se free consultation book karein."
+        : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, 100% Vastu-compliant, branded material, free 2D + 3D design. Book a free consultation with just your name and number.",
   });
 }
 
@@ -75,7 +77,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       <JsonLd data={[businessJsonLd(lang), websiteJsonLd(lang), faqJsonLd(FAQS[lang])]} />
       <Hero lang={lang} />
       <TrustStrip lang={lang} />
+      <PayStages lang={lang} />
       <Services lang={lang} />
+      <BannerShowcase lang={lang} />
       <section id="packages" className="section section-tint scroll-mt-16">
         <div className="wrap">
           <SectionHead title={t.pkg.title} sub={t.pkg.sub} />

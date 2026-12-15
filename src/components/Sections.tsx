@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getDict } from "@/content/dict";
@@ -8,6 +9,7 @@ import { PLANS, type FloorPlan } from "@/content/plans";
 import { SKETCHES } from "@/content/sketches";
 import { estimate, floorsLabel, inr, lakh } from "@/lib/estimate";
 import { BIZ, localePath, waLink, type Lang } from "@/lib/site";
+import HouseDrawing from "./HouseDrawing";
 import { BookButton } from "./LeadForm";
 import {
   ArrowIcon,
@@ -19,13 +21,9 @@ import {
   DownloadIcon,
   EyeIcon,
   HelmetIcon,
-  HomeIcon,
-  LayersIcon,
   PhoneIcon,
   PinIcon,
   ShieldIcon,
-  ShopIcon,
-  SofaIcon,
   WhatsAppIcon,
 } from "./Icons";
 
@@ -53,47 +51,112 @@ function Tick({ light = false }: { light?: boolean }) {
 
 const PLOT_SIZES = ["20×30", "25×40", "30×40", "30×50", "40×60"];
 
+/** Line icons used on the banner, so the site and the hoarding look the same. */
+const LINE_ICONS: Record<string, ReactNode> = {
+  new_house: <path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6" />,
+  commercial: (
+    <>
+      <path d="M3 21h10M8 21V4M8 4h13M8 4L4 8.5M8 8l3.5-4M17 4v5" />
+      <rect x="15" y="9" width="4" height="3" />
+    </>
+  ),
+  renovation: (
+    <>
+      <rect x="4" y="3" width="13" height="6" rx="1.2" />
+      <path d="M17 6h2.5v5h-7.5v3" />
+      <rect x="10.5" y="14" width="3" height="7" rx="1" />
+    </>
+  ),
+  interior: (
+    <>
+      <path d="M5 11V8.5a2 2 0 012-2h10a2 2 0 012 2V11" />
+      <rect x="3" y="11" width="18" height="6" rx="2" />
+      <path d="M5 17v3M19 17v3" />
+    </>
+  ),
+  farm_house: <path d="M3 10l3.5-6h11L21 10v11H3zM8.5 21v-7h7v7M8.5 14l7 7M15.5 14l-7 7M10 8h4" />,
+  structure_design: <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-8h6v8M5 13h14" />,
+  building_permission: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M9 8h6M9 11.5h6M9 16l2 2 4-4" />
+    </>
+  ),
+  neev: <path d="M2 20h20M4 20v-4h16v4M8 16v-6M16 16v-6M5 10h14" />,
+  dhaancha: <path d="M4 21V4M12 21V4M20 21V4M2 4h20M2 12.5h20M2 21h20" />,
+  chhat: <path d="M2 8h20v3.5H2zM5 11.5V21M19 11.5V21M12 11.5V21M2 21h20" />,
+};
+
+function LineIcon({ name, className = "size-7" }: { name: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      {LINE_ICONS[name]}
+    </svg>
+  );
+}
+
+function CompassIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Hero({ lang }: { lang: Lang }) {
   const t = getDict(lang).hero;
+  const d = getDict(lang);
   return (
-    <section className="relative isolate overflow-hidden bg-brand-deep text-white">
-      <Image
-        src="/designs/duplex-30x40.jpg"
-        alt={t.imgAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[center_40%]"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-deep/90 via-brand-deep/80 to-brand-deep/95 md:bg-gradient-to-r md:from-brand-deep/95 md:via-brand-deep/80 md:to-brand-deep/30" />
-      <div className="wrap grid items-center gap-8 pb-16 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-24 md:pt-16">
+    <section className="relative overflow-hidden bg-white">
+      <div className="wrap grid items-center gap-6 pb-10 pt-6 md:grid-cols-[1.1fr_1fr] md:gap-10 md:pb-16 md:pt-12">
         <div>
-          <p className="t-small inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 backdrop-blur">
-            <CheckIcon className="size-4" /> {t.badge}
+          <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-[0.9375rem] font-bold text-white shadow-md shadow-accent/25">
+            <CompassIcon className="size-5" /> {t.vastu}
           </p>
-          <h1 className="t-h1 mt-4 text-white md:text-[3.25rem]">{t.title}</h1>
-          <p className="mt-4 text-brand-100 md:text-lg">{t.sub}</p>
-          <div className="mt-5 inline-block rounded-2xl bg-white px-4 py-3 text-brand shadow-lg">
-            <p className="flex items-end gap-2 whitespace-nowrap">
-              <span className="t-small pb-1 text-muted">{t.from}</span>
-              <span className="t-price">₹1,500</span>
-              <span className="pb-1 font-semibold">{t.per}</span>
-            </p>
-            <p className="t-small mt-1 text-ok">✓ {t.gst}</p>
+          <h1 className="mt-4 text-[2.375rem] font-extrabold leading-[1.05] tracking-tight text-brand sm:text-5xl md:text-[3.75rem]">
+            {t.title1}
+            <span className="block text-accent">{t.title2}</span>
+          </h1>
+          <p className="mt-3 text-[1.0625rem] text-ink md:text-lg">{t.sub}</p>
+
+          <div className="mt-5 grid grid-cols-3 overflow-hidden rounded-2xl text-center text-white shadow-lg">
+            {t.offers.map((o, i) => (
+              <div key={o.v} className={`px-1.5 py-3 ${i === 0 ? "bg-accent" : "bg-brand"} ${i > 0 ? "border-l border-white/20" : ""}`}>
+                <p className="text-[1.125rem] font-extrabold leading-tight sm:text-xl">{o.v}</p>
+                <p className="mt-0.5 text-[0.8125rem] font-medium leading-tight sm:text-sm">{o.l}</p>
+              </div>
+            ))}
           </div>
-          <div className="mt-6 grid gap-3 sm:flex">
-            <a href="#book" className="btn btn-light shadow-lg">
-              <CalendarIcon className="size-5" /> {t.cta1}
-            </a>
-            <a href={`tel:${BIZ.phone}`} className="btn btn-ghost">
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <a href={`tel:${BIZ.phone}`} className="btn btn-red text-[1.0625rem]">
               <PhoneIcon className="size-5" /> {t.cta2} · {BIZ.phoneDisplay}
             </a>
+            <a href={waLink(d.form.waIntro)} target="_blank" rel="noopener" className="btn btn-wa text-[1.0625rem]">
+              <WhatsAppIcon className="size-5" /> {t.ctaWa}
+            </a>
+            <a href="#book" className="btn btn-outline sm:col-span-2">
+              <CalendarIcon className="size-5" /> {t.cta1}
+            </a>
           </div>
+          <p className="t-small mt-4 font-semibold tracking-wide text-muted">{t.badge}</p>
         </div>
-        <div className="rounded-3xl bg-white p-5 text-ink shadow-2xl sm:p-6">
-          <p className="t-h3">{t.plotQ}</p>
+
+        <div className="blueprint relative rounded-3xl border border-line p-4 sm:p-6">
+          <span className="absolute right-3 top-3 z-10 rounded-xl bg-brand px-3 py-2 text-center text-white shadow-lg">
+            <span className="block text-[0.75rem] font-medium leading-none">{t.offers[1].v}</span>
+            <span className="block text-[0.9375rem] font-extrabold leading-tight">{t.offers[1].l}</span>
+          </span>
+          <HouseDrawing label={t.imgAlt} className="mx-auto h-auto w-full max-w-[22rem] md:max-w-[26rem]" />
+        </div>
+      </div>
+
+      <div className="wrap pb-10 md:pb-14">
+        <div className="rounded-3xl border-2 border-brand bg-brand-50 p-5 sm:p-6">
+          <p className="t-h3 text-brand">{t.plotQ}</p>
           <p className="t-small muted mt-1 font-normal">{t.plotHint}</p>
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {PLOT_SIZES.map((p) => (
               <BookButton key={p} className="chip !min-h-14 text-[1.0625rem] font-semibold" prefill={{ plot: p }}>
                 {p}
@@ -103,13 +166,6 @@ export function Hero({ lang }: { lang: Lang }) {
               {t.plotOther}
             </BookButton>
           </div>
-          <ul className="mt-5 space-y-2 border-t border-line pt-4">
-            {t.points.map((p) => (
-              <li key={p} className="flex items-center gap-3 font-medium">
-                <Tick /> {p}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
@@ -119,12 +175,12 @@ export function Hero({ lang }: { lang: Lang }) {
 export function TrustStrip({ lang }: { lang: Lang }) {
   const items = getDict(lang).trust;
   return (
-    <div className="wrap relative z-10 -mt-10 md:-mt-12">
-      <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-white shadow-xl md:grid-cols-4">
+    <div className="bg-brand">
+      <div className="wrap grid grid-cols-2 md:grid-cols-4">
         {items.map((it, i) => (
-          <div key={it.l} className={`px-4 py-4 text-center ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
-            <p className="text-2xl font-bold text-brand md:text-3xl">{it.v}</p>
-            <p className="t-small muted font-medium">{it.l}</p>
+          <div key={it.l} className={`px-3 py-4 text-center ${i % 2 ? "border-l border-white/15" : ""} ${i > 1 ? "border-t border-white/15 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+            <p className="text-2xl font-extrabold text-white md:text-3xl">{it.v}</p>
+            <p className="t-small font-medium text-brand-100">{it.l}</p>
           </div>
         ))}
       </div>
@@ -132,35 +188,88 @@ export function TrustStrip({ lang }: { lang: Lang }) {
   );
 }
 
-/* ------------------------------------------------------------------- services */
+/* ------------------------------------------------------- pay after each stage */
 
-export function Services({ lang }: { lang: Lang }) {
-  const t = getDict(lang).services;
-  const icons = { new_house: HomeIcon, renovation: LayersIcon, interior: SofaIcon, commercial: ShopIcon } as const;
+export function PayStages({ lang }: { lang: Lang }) {
+  const t = getDict(lang).stages;
+  const icons = ["neev", "dhaancha", "chhat", "renovation"];
   return (
     <section className="section">
       <div className="wrap">
         <SectionHead title={t.title} sub={t.sub} />
+        <ol className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          {t.items.map((name, i) => (
+            <li key={name} className="relative rounded-2xl border-2 border-brand bg-white p-4 text-center">
+              <span className="absolute -top-3 left-3 grid size-7 place-items-center rounded-full bg-accent text-sm font-bold text-white">{i + 1}</span>
+              <LineIcon name={icons[i]} className="mx-auto size-12 text-brand" />
+              <p className="mt-2 text-xl font-extrabold text-brand">{name}</p>
+              <p className="t-small mt-1 text-muted">✓ {t.done}</p>
+              <p className="t-small font-bold text-accent">{t.then}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------------------------------------- banner */
+
+export function BannerShowcase({ lang }: { lang: Lang }) {
+  const t = getDict(lang).banner;
+  return (
+    <section className="section">
+      <div className="wrap">
+        <h2 className="t-h2 mb-4 text-center text-brand">{t.title}</h2>
+        <a href="/banner/sukhmani-banner-full.jpg" target="_blank" rel="noopener" className="block overflow-hidden rounded-2xl border border-line bg-white shadow-xl">
+          <Image src="/banner/sukhmani-banner.jpg" alt={t.alt} width={2000} height={1000} sizes="(min-width: 1120px) 1088px, 100vw" className="h-auto w-full" />
+        </a>
+        <div className="mt-4 grid gap-3 sm:flex sm:justify-center">
+          <a href={`tel:${BIZ.phone}`} className="btn btn-red">
+            <PhoneIcon className="size-5" /> {BIZ.phoneDisplay}
+          </a>
+          <a href="/banner/sukhmani-banner-full.jpg" target="_blank" rel="noopener" className="btn btn-outline">
+            <EyeIcon className="size-5" /> {t.open}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------- services */
+
+export function Services({ lang }: { lang: Lang }) {
+  const t = getDict(lang).services;
+  return (
+    <section className="section section-tint">
+      <div className="wrap">
+        <SectionHead title={t.title} sub={t.sub} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {t.items.map((it) => {
-            const Icon = icons[it.id as keyof typeof icons];
-            return (
-              <BookButton
-                key={it.id}
-                prefill={{ need: it.id }}
-                className="card group flex flex-col items-start p-4 text-left transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg sm:p-5"
-              >
-                <span className="grid size-12 place-items-center rounded-xl bg-brand text-white">
-                  <Icon className="size-6" />
-                </span>
-                <span className="t-h3 mt-3 block">{it.t}</span>
-                <span className="t-small muted mt-1 block font-normal">{it.d}</span>
-                <span className="t-small mt-3 inline-flex items-center gap-1 font-semibold text-brand">
-                  {t.cta} <ArrowIcon className="size-4 transition group-hover:translate-x-0.5" />
-                </span>
-              </BookButton>
-            );
-          })}
+          {t.items.map((it) => (
+            <BookButton
+              key={it.id}
+              prefill={{ need: it.id }}
+              className="card group flex flex-col items-start p-4 text-left transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg sm:p-5"
+            >
+              <span className="grid size-14 place-items-center rounded-full border-[3px] border-accent bg-white text-brand">
+                <LineIcon name={it.id} className="size-7" />
+              </span>
+              <span className="mt-3 block text-[1.0625rem] font-bold uppercase leading-tight tracking-wide text-brand">{it.t}</span>
+              <span className="t-small muted mt-1 hidden font-normal sm:block">{it.d}</span>
+              <span className="t-small mt-auto inline-flex items-center gap-1 pt-3 font-semibold text-accent">
+                {t.cta} <ArrowIcon className="size-4 transition group-hover:translate-x-0.5" />
+              </span>
+            </BookButton>
+          ))}
+          <a href={`tel:${BIZ.phone}`} className="flex flex-col items-start rounded-2xl bg-accent p-4 text-left text-white shadow-lg sm:p-5">
+            <span className="grid size-14 place-items-center rounded-full bg-white text-accent">
+              <PhoneIcon className="size-7" />
+            </span>
+            <span className="mt-3 block text-[1.0625rem] font-bold leading-tight">{t.other.t}</span>
+            <span className="t-small mt-1 hidden font-normal text-white/90 sm:block">{t.other.d}</span>
+            <span className="mt-auto pt-3 text-lg font-extrabold">{BIZ.phoneDisplay}</span>
+          </a>
         </div>
       </div>
     </section>

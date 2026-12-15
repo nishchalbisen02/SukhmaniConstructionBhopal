@@ -31,9 +31,9 @@ export function Logo({ light = false }: { light?: boolean }) {
   const sub = light ? "#d6e6f4" : "#4e6175";
   return (
     <span className="inline-flex items-center gap-2">
-      <LogoMark className="h-10 w-auto shrink-0 sm:h-11" color={main} />
+      <LogoMark className="h-11 w-auto shrink-0 sm:h-12" color={main} />
       <span className="leading-none">
-        <span className="block text-[1.1875rem] font-bold tracking-wide sm:text-[1.3125rem]" style={{ color: main }}>
+        <span className="block text-[1.375rem] font-extrabold tracking-wide sm:text-[1.5rem]" style={{ color: main }}>
           SUKHMANI
         </span>
         <span className="mt-0.5 block text-[0.625rem] font-medium tracking-[0.12em] max-[350px]:hidden sm:text-[0.6875rem] sm:tracking-[0.18em]" style={{ color: sub }}>
@@ -62,11 +62,11 @@ function Header({ lang, path }: { lang: Lang; path: string }) {
   const other: Lang = lang === "en" ? "hi" : "en";
   const links = navLinks(lang);
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b-[3px] border-accent bg-white/95 backdrop-blur">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
         {t.skip}
       </a>
-      <div className="wrap flex h-16 items-center gap-2 !px-3 sm:gap-3 sm:!px-[1.125rem]">
+      <div className="wrap flex h-[4.25rem] items-center gap-2 !px-3 sm:gap-3 sm:!px-[1.125rem]">
         <Link href={localePath(lang, "/")} aria-label={BIZ.fullName} className="shrink-0">
           <Logo />
         </Link>
@@ -116,7 +116,7 @@ function StickyBar({ lang, bookHref }: { lang: Lang; bookHref: string }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(2,77,135,0.12)] md:hidden">
       <div className="grid grid-cols-3 gap-2 p-2">
-        <a href={`tel:${BIZ.phone}`} className={`${cls} bg-brand text-white`}>
+        <a href={`tel:${BIZ.phone}`} className={`${cls} bg-accent text-white`}>
           <PhoneIcon className="size-5" />
           {t.call}
         </a>

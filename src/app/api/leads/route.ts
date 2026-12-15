@@ -6,7 +6,7 @@ import { classifySource, deviceFromUA, type Channel } from "@/lib/source";
 
 export const runtime = "nodejs";
 
-const REQUIREMENTS = new Set(["new_house", "renovation", "interior", "commercial"]);
+const REQUIREMENTS = new Set(["new_house", "renovation", "interior", "commercial", "farm_house", "structure_design", "building_permission"]);
 const SLOTS = new Set(["morning", "afternoon", "evening"]);
 const CHANNELS = new Set<Channel>(["AI", "Search", "Maps", "Social", "WhatsApp", "Ads", "Referral", "Direct"]);
 

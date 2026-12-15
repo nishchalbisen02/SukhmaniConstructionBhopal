@@ -28,6 +28,9 @@ const NEED_LABEL: Record<string, string> = {
   renovation: "Renovation / new floor",
   interior: "Interior",
   commercial: "Shop + house",
+  farm_house: "Farm house",
+  structure_design: "Structure design",
+  building_permission: "Building permission",
 };
 const SLOT_LABEL: Record<string, string> = { morning: "Morning 9–12", afternoon: "Afternoon 12–4", evening: "Evening 4–7" };
 const CHANNEL_COLOR: Record<string, string> = {
