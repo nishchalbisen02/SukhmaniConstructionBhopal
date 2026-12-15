@@ -24,6 +24,7 @@ import {
   Work,
 } from "@/components/Sections";
 import { getDict } from "@/content/dict";
+import { SeoLinks } from "@/views/landing";
 import { DESIGNS } from "@/content/designs";
 import { FAQS } from "@/content/faqs";
 import { floorsLabel } from "@/lib/estimate";
@@ -101,6 +102,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <div className="section-tint">
         <FaqList lang={lang} items={FAQS[lang].slice(0, 6)} />
       </div>
+      <SeoLinks lang={lang} />
       <Contact lang={lang} />
     </SiteShell>
   );
