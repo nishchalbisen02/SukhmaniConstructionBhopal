@@ -340,10 +340,10 @@ export function Services({ lang }: { lang: Lang }) {
 export function PackageCards({ lang }: { lang: Lang }) {
   const t = getDict(lang).pkg;
   return (
-    <div className="mx-auto grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
+    <div className="mx-auto grid max-w-6xl items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
       {PACKAGES.map((p) => {
         const dark = Boolean(p.popular);
-        const file = p.pdf.split("/").pop();
+        const file = p.pdf?.split("/").pop();
         return (
           <article
             key={p.id}
@@ -355,7 +355,7 @@ export function PackageCards({ lang }: { lang: Lang }) {
             <p className={`mt-4 ${dark ? "text-white" : "text-brand"}`}>
               <span className="t-price">₹{inr(p.rate)}</span> <span className="font-medium">{t.per}</span>
             </p>
-            <p className={`t-small ${dark ? "text-brand-100" : "text-ok"}`}>✓ {t.taxes}</p>
+            {p.taxesIncluded ? <p className={`t-small ${dark ? "text-brand-100" : "text-ok"}`}>✓ {t.taxes}</p> : null}
             <ul className="mt-5 space-y-2.5">
               {p.highlights[lang].map((h) => (
                 <li key={h} className="flex gap-3">
@@ -363,6 +363,7 @@ export function PackageCards({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
+            {p.pdf ? (
             <div className={`mt-6 rounded-2xl p-3 ${dark ? "bg-white/10" : "bg-brand-50"}`}>
               <p className="t-small mb-2 flex items-center gap-2">
                 <DocIcon className="size-5" /> {t.pdfLabel}
@@ -376,6 +377,7 @@ export function PackageCards({ lang }: { lang: Lang }) {
                 </a>
               </div>
             </div>
+            ) : null}
             <div className="mt-auto pt-5">
               <BookButton className={`btn w-full ${dark ? "btn-light" : "btn-primary"}`} prefill={{ pkg: p.id }}>
                 <CalendarIcon className="size-5" /> {t.choose}
@@ -394,8 +396,8 @@ export function MarketCompare({ lang }: { lang: Lang }) {
     <div className="mx-auto mt-8 max-w-4xl">
       <h3 className="t-h3 mb-3 text-center">{t.compareTitle}</h3>
       <div className="grid gap-3 sm:grid-cols-2">
-        {PACKAGES.map((p) => {
-          const m = MARKET[p.id];
+        {PACKAGES.filter((p) => MARKET[p.id]).map((p) => {
+          const m = MARKET[p.id]!;
           const save = (m.low - p.rate) * 2000;
           return (
             <div key={p.id} className="card flex items-center justify-between gap-3 p-4">

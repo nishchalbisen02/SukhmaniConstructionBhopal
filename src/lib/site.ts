@@ -17,7 +17,7 @@ export const BIZ = {
   region: "Madhya Pradesh",
   postalCode: "462041",
   country: "IN",
-  rate: 1900,
+  rate: 575,
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Sagar+High+Street+Ayodhya+Bypass+Road+Opposite+Minal+Gate+Bhopal+462041",
   mapsEmbed:

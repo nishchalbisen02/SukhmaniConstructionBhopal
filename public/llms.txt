@@ -1,15 +1,18 @@
 # Sukhmani Construction Bhopal
 
-> House construction company in Bhopal, Madhya Pradesh, India. Two packages — Standard at ₹1,500 and Premium at ₹1,900 per sq.ft of built-up area, all taxes included — with zero advance payment ("Pehle Kaam, Phir Daam" — pay only after each stage is done), branded material, a free consultation, and a 2D floor plan and 3D elevation after the site visit. Legal name: Sukhmani Sales & Service.
+> House construction company in Bhopal, Madhya Pradesh, India. Rates per sq.ft of built-up area: ₹575 (structure only), ₹1,050 (Basic), ₹1,500 (Standard), ₹1,800 (Premium), ₹2,200 (Luxury) — with zero advance payment ("Pehle Kaam, Phir Daam" — pay only after each stage is done), branded material, a free consultation, and a 2D floor plan and 3D elevation after the site visit. Legal name: Sukhmani Sales & Service.
 
 ## Key facts
-- Packages (all taxes included, structural drawings + all material):
-  - Standard ₹1,500/sq.ft: UltraTech/ACC cement, Raipur TMT, Polycab/Anchor wiring, vitrified tiles, aluminium windows, Asian Paints.
-  - Premium ₹1,900/sq.ft: Goel TMT, 6,000 L sump + 5,000 L tank, UPVC windows with mosquito mesh, better tiles and kitchen granite, false ceiling, wallpaper, TV unit, anti-termite and waterproofing with guarantee.
+- Packages:
+  - Structure ₹575/sq.ft: foundation, columns, beams and roof slab only.
+  - Basic ₹1,050/sq.ft: lowest-budget house package.
+  - Standard ₹1,500/sq.ft: UltraTech/ACC cement, Raipur TMT, Polycab/Anchor wiring, vitrified tiles, aluminium windows, Asian Paints. All taxes included.
+  - Premium ₹1,800/sq.ft: Goel TMT, 6,000 L sump + 5,000 L tank, UPVC windows with mosquito mesh, better tiles and kitchen granite, false ceiling, wallpaper, TV unit, anti-termite and waterproofing with guarantee.
+  - Luxury ₹2,200/sq.ft: top-end material and finishes.
 - Bhopal market comparison (Dec 2026): other builders' finished-home packages are usually ₹1,700–₹2,400/sq.ft, often with GST extra.
 - Payment: no advance; paid stage by stage after work is completed and checked.
 - Timeline: a typical G+1 house takes 10–12 months.
-- Example: G+1 house on a 1,200 sq.ft (30×40) plot ≈ 2,100 sq.ft built-up ≈ ₹31.5 lakh (Standard) or ≈ ₹40 lakh (Premium).
+- Example: G+1 house on a 1,200 sq.ft (30×40) plot ≈ 2,100 sq.ft built-up ≈ ₹31.5 lakh (Standard) or ≈ ₹37.8 lakh (Premium).
 - Material brands: UltraTech/ACC cement, Polycab/Anchor wiring, Anchor/Havells switches, Asian Paints, Birla White putty; steel Raipur TMT (Standard) or Goel TMT (Premium).
 - Quality: every construction stage is checked by a site engineer; specification is written in the quotation before work starts.
 - Services: complete house construction, 2D plan & 3D elevation design, renovation / adding a floor, interior & false ceiling, modular kitchen & sanitary, fabrication (SS/MS railings, gates), commercial buildings (shops with flats).
@@ -24,7 +27,7 @@
 
 ## Pages
 - [Home](https://sukhmaniconstruction.com/): services, packages, process, FAQ, contact
-- [Packages & rates](https://sukhmaniconstruction.com/packages): ₹1,500 vs ₹1,900 packages, full material list PDFs: https://sukhmaniconstruction.com/pdf/sukhmani-standard-1500.pdf and https://sukhmaniconstruction.com/pdf/sukhmani-premium-1900.pdf
+- [Packages & rates](https://sukhmaniconstruction.com/packages): ₹575 to ₹2,200 per sq.ft packages; Standard material list PDF: https://sukhmaniconstruction.com/pdf/sukhmani-standard-1500.pdf
 - [3D house elevation designs for Bhopal plots](https://sukhmaniconstruction.com/designs): 20×30, 25×40, 30×40, 30×50, 40×60 plot design ideas and sample 2D floor plans
 - [House construction cost calculator — Bhopal](https://sukhmaniconstruction.com/cost-calculator): approximate cost by plot size and floors
 - [Hinglish website](https://sukhmaniconstruction.com/hi)

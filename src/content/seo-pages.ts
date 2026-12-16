@@ -23,8 +23,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "house-construction-contractor-bhopal",
     need: "new_house",
     title: {
-      en: "House Construction Contractor in Bhopal | ₹1,500/sq.ft | 100% Vastu",
-      hi: "Bhopal me Ghar Banane Wala Thekedar | Makan Construction ₹1,500/sq.ft",
+      en: "House Construction Contractor in Bhopal | From ₹575/sq.ft | 100% Vastu",
+      hi: "Bhopal me Ghar Banane Wala Thekedar | Makan Construction ₹575/sq.ft se",
     },
     h1: { en: "House construction contractor in Bhopal", hi: "Bhopal me ghar banane wala bharosemand thekedar" },
     intro: {
@@ -37,11 +37,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     },
     faqs: {
       en: [
-        { q: "What is the house construction rate per sq.ft in Bhopal?", a: "Our packages are ₹1,500 and ₹1,900 per sq.ft of built-up area, with material, labour and taxes included." },
+        { q: "What is the house construction rate per sq.ft in Bhopal?", a: "Structure only from ₹575 per sq.ft; house packages at ₹1,050, ₹1,500, ₹1,800 and ₹2,200 per sq.ft of built-up area." },
         { q: "Do you take an advance?", a: "No. Work starts with 0 advance and you pay stage by stage after each stage is complete." },
       ],
       hi: [
-        { q: "Bhopal me ghar banane ka rate per sq.ft kitna hai?", a: "Hamare package ₹1,500 aur ₹1,900 per sq.ft (built-up area) ke hain — material, labour aur tax sab shamil." },
+        { q: "Bhopal me ghar banane ka rate per sq.ft kitna hai?", a: "Sirf structure ₹575 per sq.ft se; ghar ke package ₹1,050, ₹1,500, ₹1,800 aur ₹2,200 per sq.ft (built-up area)." },
         { q: "Kya aap advance lete ho?", a: "Nahi. Kaam 0 advance ke saath start hota hai, aur har stage pura hone ke baad payment." },
       ],
     },
@@ -210,7 +210,7 @@ export const AREA_PAGES: AreaPage[] = [
   { slug: "raisen-road", name: "Raisen Road", note: { en: "New colonies along Raisen Road, close to our office.", hi: "Raisen Road ki nayi colonies, hamare office ke paas." } },
   { slug: "bhel", name: "BHEL", note: { en: "Houses, renovation and new floors in BHEL, Piplani and nearby sectors.", hi: "BHEL, Piplani aur aas-paas ke sector me ghar, renovation aur nayi manzil." } },
   { slug: "indrapuri", name: "Indrapuri", note: { en: "Renovation and rebuilding of older houses in Indrapuri.", hi: "Indrapuri me purane gharon ka renovation aur dobara construction." } },
-  { slug: "karond", name: "Karond", note: { en: "Affordable plots in Karond — our ₹1,500/sq.ft package fits well here.", hi: "Karond me kifayati plot — hamara ₹1,500/sq.ft package yahan sahi baithta hai." } },
+  { slug: "karond", name: "Karond", note: { en: "Affordable plots in Karond — our ₹1,050 and ₹1,500/sq.ft packages fit well here.", hi: "Karond me kifayati plot — hamare ₹1,050 aur ₹1,500/sq.ft package yahan sahi baithte hain." } },
   { slug: "bairagarh", name: "Bairagarh", note: { en: "Shop + house buildings and homes in Bairagarh (Sant Hirdaram Nagar).", hi: "Bairagarh (Sant Hirdaram Nagar) me dukaan + makaan aur ghar." } },
   { slug: "lalghati", name: "Lalghati", note: { en: "Houses and renovation in Lalghati and nearby colonies.", hi: "Lalghati aur aas-paas ki colonies me ghar aur renovation." } },
   { slug: "neelbad", name: "Neelbad", note: { en: "Open plots and farm-house style homes in Neelbad.", hi: "Neelbad me khule plot aur farm house jaise ghar." } },

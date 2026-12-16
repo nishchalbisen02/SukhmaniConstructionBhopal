@@ -10,11 +10,11 @@ export const FAQS: Record<Lang, Faq[]> = {
   en: [
     {
       q: "What is the cost of building a house in Bhopal per sq.ft?",
-      a: "Sukhmani Construction has two packages in Bhopal: Standard at ₹1,500 per sq.ft and Premium at ₹1,900 per sq.ft of built-up area, both including all taxes, structural drawings and all material. For example, a G+1 house on a 1,200 sq.ft plot (about 2,100 sq.ft built-up) costs about ₹31.5 lakh in Standard and ₹40 lakh in Premium. Many Bhopal builders charge ₹1,700–₹2,400 per sq.ft for a finished home, often with GST extra.",
+      a: "Sukhmani Construction has five rates in Bhopal: ₹575 (Structure), ₹1,050 (Basic), ₹1,500 (Standard), ₹1,800 (Premium) and ₹2,200 (Luxury) per sq.ft of built-up area. ₹575 covers only the structure; the others are house packages. For example, a G+1 house on a 1,200 sq.ft plot (about 2,100 sq.ft built-up) costs about ₹31.5 lakh in Standard and ₹37.8 lakh in Premium. Many Bhopal builders charge ₹1,700–₹2,400 per sq.ft for a finished home, often with GST extra.",
     },
     {
-      q: "What is the difference between the ₹1,500 and ₹1,900 packages?",
-      a: "Both include structural drawings, all material and all taxes. Premium (₹1,900) adds Goel TMT steel, a 6,000 L sump with 5,000 L tank, UPVC windows with mosquito mesh, better tiles and kitchen granite, false ceiling, wallpaper, a TV unit, and anti-termite and waterproofing with guarantee papers.",
+      q: "What is the difference between the packages?",
+      a: "₹575 is the structure only (foundation, columns, beams, roof slab). ₹1,050 is the lowest-budget house. Standard (₹1,500) includes structural drawings, all material and all taxes. Premium (₹1,800) adds Goel TMT steel, a 6,000 L sump with 5,000 L tank, UPVC windows with mosquito mesh, better tiles and kitchen granite, false ceiling, wallpaper, a TV unit, and anti-termite and waterproofing with guarantee papers. Luxury (₹2,200) upgrades everything further. The exact list for each is written in the agreement.",
     },
     {
       q: "Do I have to pay any advance?",
@@ -56,11 +56,11 @@ export const FAQS: Record<Lang, Faq[]> = {
   hi: [
     {
       q: "Bhopal me ghar banwane ka kharcha per sq.ft kitna hai?",
-      a: "Sukhmani Construction ke Bhopal me do package hain: Standard ₹1,500 per sq.ft aur Premium ₹1,900 per sq.ft (built-up area par). Dono me saare tax, structural drawing aur poora material shamil hai. Jaise 1,200 sq.ft plot par G+1 ghar (lagbhag 2,100 sq.ft built-up) Standard me lagbhag ₹31.5 lakh aur Premium me ₹40 lakh ka banta hai. Bhopal ke kai builder poore ghar ke ₹1,700–₹2,400 per sq.ft lete hain, aur GST aksar alag hota hai.",
+      a: "Sukhmani Construction ke Bhopal me paanch rate hain: ₹575 (Structure), ₹1,050 (Basic), ₹1,500 (Standard), ₹1,800 (Premium) aur ₹2,200 (Luxury) per sq.ft (built-up area par). ₹575 me sirf dhaancha (structure) aata hai, baaki poore ghar ke package hain. Jaise 1,200 sq.ft plot par G+1 ghar (lagbhag 2,100 sq.ft built-up) Standard me lagbhag ₹31.5 lakh aur Premium me ₹37.8 lakh ka banta hai. Bhopal ke kai builder poore ghar ke ₹1,700–₹2,400 per sq.ft lete hain, aur GST aksar alag hota hai.",
     },
     {
-      q: "₹1,500 aur ₹1,900 package me kya fark hai?",
-      a: "Dono me structural drawing, poora material aur saare tax shamil hain. Premium (₹1,900) me extra milta hai: Goel TMT sariya, 6,000 L sump aur 5,000 L tanki, machhar jaali wali UPVC khidkiyan, better tiles aur kitchen granite, false ceiling, wallpaper, TV unit, aur deemak-rodhi + waterproofing guarantee papers ke saath. Dono package ki poori PDF website par View / Download kar sakte hain.",
+      q: "Package me kya fark hai?",
+      a: "₹575 me sirf dhaancha (neev, column, beam, chhat). ₹1,050 sabse kam budget wala ghar. Standard (₹1,500) me structural drawing, poora material aur saare tax shamil. Premium (₹1,800) me extra milta hai: Goel TMT sariya, 6,000 L sump aur 5,000 L tanki, machhar jaali wali UPVC khidkiyan, better tiles aur kitchen granite, false ceiling, wallpaper, TV unit, aur deemak-rodhi + waterproofing guarantee papers ke saath. Luxury (₹2,200) me sab aur upgrade. Har package ki poori list agreement me likhi jaati hai.",
     },
     {
       q: "Kya koi advance dena padega?",

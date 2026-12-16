@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Sukhmani Construction Bhopal",
     short_name: "Sukhmani",
-    description: "House construction in Bhopal — from ₹1,500/sq.ft, no advance, free consultation.",
+    description: "House construction in Bhopal — from ₹575/sq.ft, 0 advance, 100% Vastu, free consultation.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

@@ -25,7 +25,7 @@ export function pageMetadata(opts: { lang: Lang; path: string; title: string; de
       description,
       locale: lang === "hi" ? "hi_IN" : "en_IN",
       alternateLocale: lang === "hi" ? ["en_IN"] : ["hi_IN"],
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sukhmani Construction Bhopal — ₹1,900/sq.ft, no advance" }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sukhmani Construction Bhopal — from ₹575/sq.ft, 0 advance, 100% Vastu" }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
@@ -47,13 +47,13 @@ export function businessJsonLd(lang: Lang) {
     slogan: BIZ.slogan,
     description:
       lang === "hi"
-        ? "Bhopal me ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, koi advance nahi, branded material, free consultation."
-        : "House construction company in Bhopal — ₹1,500 (Standard) and ₹1,900 (Premium) per sq.ft packages with all taxes included, zero advance (Pehle Kaam, Phir Daam), branded material, free consultation, 2D plan and 3D design.",
+        ? "Bhopal me ghar banwayein — ₹575 se ₹2,200 per sq.ft tak rate, 0 advance, 100% Vastu, branded material, free consultation."
+        : "House construction company in Bhopal — rates from ₹575 to ₹2,200 per sq.ft, zero advance, 100% Vastu-compliant (Pehle Kaam, Phir Daam), branded material, free consultation, 2D plan and 3D design.",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon.png`,
     image: [`${SITE_URL}/assets/images/house-completed.jpg`, `${SITE_URL}/designs/duplex-30x40.jpg`],
     telephone: BIZ.phone,
-    priceRange: "₹1,500–₹1,900 per sq.ft",
+    priceRange: "₹575–₹2,200 per sq.ft",
     currenciesAccepted: "INR",
     address: {
       "@type": "PostalAddress",
@@ -73,7 +73,7 @@ export function businessJsonLd(lang: Lang) {
       "@type": "OfferCatalog",
       name: "Construction services",
       itemListElement: [
-        ["Complete house construction", "Turnkey home construction in Bhopal from ₹1,500 per sq.ft, all taxes included"],
+        ["Complete house construction", "Turnkey home construction in Bhopal from ₹1,050 per sq.ft; structure only from ₹575 per sq.ft"],
         ["2D floor plan and 3D elevation design", "Prepared after the site visit"],
         ["Renovation and adding a floor", ""],
         ["Interior and false ceiling", ""],

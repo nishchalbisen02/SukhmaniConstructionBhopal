@@ -148,12 +148,12 @@ export const areaParams = () => AREA_PAGES.map((a) => ({ slug: a.slug }));
 const areaText = (lang: Lang, name: string) =>
   lang === "hi"
     ? {
-        title: `${name}, Bhopal me Ghar Construction ₹1,500/sq.ft | 100% Vastu | Sukhmani`,
+        title: `${name}, Bhopal me Ghar Construction ₹575/sq.ft se | 100% Vastu | Sukhmani`,
         h1: `${name}, Bhopal me ghar banwayein`,
         intro: `${name} me makan, dukaan + makaan, renovation ya interior — Sukhmani Construction 0 advance ke saath kaam start karta hai, free 2D + 3D design deta hai aur har stage ke baad hi payment leta hai.`,
       }
     : {
-        title: `House Construction in ${name}, Bhopal | ₹1,500/sq.ft | 100% Vastu`,
+        title: `House Construction in ${name}, Bhopal | From ₹575/sq.ft | 100% Vastu`,
         h1: `House construction in ${name}, Bhopal`,
         intro: `New house, shop + house, renovation or interiors in ${name} — Sukhmani Construction starts work with 0 advance, gives a free 2D + 3D design and takes payment only after each stage.`,
       };
@@ -179,8 +179,8 @@ export function AreaLanding({ lang, slug }: { lang: Lang; slug: string }) {
       intro={`${t.intro} ${a.note[lang]}`}
       points={
         hi
-          ? [`${a.name} ke plot ke liye free consultation`, "₹1,500 aur ₹1,900 per sq.ft package", "100% Vastu ke according", "Branded material, agreement me likha"]
-          : [`Free consultation for your ${a.name} plot`, "₹1,500 & ₹1,900 per sq.ft packages", "100% Vastu-compliant", "Branded material, written in the agreement"]
+          ? [`${a.name} ke plot ke liye free consultation`, "₹575 se ₹2,200 per sq.ft tak package", "100% Vastu ke according", "Branded material, agreement me likha"]
+          : [`Free consultation for your ${a.name} plot`, "Packages from ₹575 to ₹2,200 per sq.ft", "100% Vastu-compliant", "Branded material, written in the agreement"]
       }
       faqs={[
         hi
@@ -200,7 +200,7 @@ function costRows(w: number, d: number) {
   const plot = w * d;
   return [1, 2, 3].map((floors) => {
     const area = builtUpArea(plot, floors);
-    return { floors, area: Math.round(area), std: area * 1500, pre: area * 1900 };
+    return { floors, area: Math.round(area), basic: area * 1050, std: area * 1500, pre: area * 1800, lux: area * 2200 };
   });
 }
 
@@ -209,14 +209,14 @@ const costText = (lang: Lang, w: number, d: number) => {
   const g1 = costRows(w, d)[1];
   return lang === "hi"
     ? {
-        title: `${w}×${d} Ghar Banane ka Kharcha Bhopal (${plot} sq.ft plot) | ₹1,500/sq.ft se`,
+        title: `${w}×${d} Ghar Banane ka Kharcha Bhopal (${plot} sq.ft plot) | ₹1,050/sq.ft se`,
         h1: `${w}×${d} plot par ghar banane ka kharcha — Bhopal`,
-        intro: `${w}×${d} (${inr(plot)} sq.ft) plot par G+1 ghar (lagbhag ${inr(g1.area)} sq.ft built-up) ka kharcha ₹${lakh(g1.std)} lakh (₹1,500 package) se ₹${lakh(g1.pre)} lakh (₹1,900 package) tak aata hai — material, labour aur tax sab shamil.`,
+        intro: `${w}×${d} (${inr(plot)} sq.ft) plot par G+1 ghar (lagbhag ${inr(g1.area)} sq.ft built-up) ka kharcha ₹${lakh(g1.basic)} lakh (₹1,050 package) se ₹${lakh(g1.lux)} lakh (₹2,200 package) tak aata hai. Sirf structure (₹575/sq.ft) ka alag rate hai.`,
       }
     : {
-        title: `${w}×${d} House Construction Cost in Bhopal (${plot} sq.ft plot) | From ₹1,500/sq.ft`,
+        title: `${w}×${d} House Construction Cost in Bhopal (${plot} sq.ft plot) | From ₹1,050/sq.ft`,
         h1: `${w}×${d} house construction cost in Bhopal`,
-        intro: `A G+1 house on a ${w}×${d} (${inr(plot)} sq.ft) plot is about ${inr(g1.area)} sq.ft built-up and costs about ₹${lakh(g1.std)} lakh (₹1,500 package) to ₹${lakh(g1.pre)} lakh (₹1,900 package) — material, labour and taxes included.`,
+        intro: `A G+1 house on a ${w}×${d} (${inr(plot)} sq.ft) plot is about ${inr(g1.area)} sq.ft built-up and costs about ₹${lakh(g1.basic)} lakh (₹1,050 package) to ₹${lakh(g1.lux)} lakh (₹2,200 package). Structure only is charged separately at ₹575/sq.ft.`,
       };
 };
 
@@ -233,7 +233,7 @@ export function CostLanding({ lang, slug }: { lang: Lang; slug: string }) {
   const t = costText(lang, c.w, c.d);
   const hi = lang === "hi";
   const rows = costRows(c.w, c.d);
-  const fl = (n: number) => (n === 1 ? "G (ground)" : `G+${n - 1}`);
+  const fl = (n: number) => (n === 1 ? "G" : `G+${n - 1}`);
   return (
     <SiteShell lang={lang} path={`/cost/${c.slug}`}>
       <JsonLd data={[faqJsonLd(COMMON_FAQ[lang]), breadcrumbJsonLd(lang, [{ name: "Home", path: "/" }, { name: t.h1, path: `/cost/${c.slug}` }])]} />
@@ -241,28 +241,32 @@ export function CostLanding({ lang, slug }: { lang: Lang; slug: string }) {
         lang={lang}
         h1={t.h1}
         intro={t.intro}
-        points={hi ? ["Saare tax shamil", "0 advance ke saath kaam start", "Free 2D + 3D design", "Rate likhit me fixed"] : ["All taxes included", "Work starts with 0 advance", "Free 2D + 3D design", "Fixed rate in writing"]}
+        points={hi ? ["Sirf structure ₹575/sq.ft se", "0 advance ke saath kaam start", "Free 2D + 3D design", "Rate likhit me fixed"] : ["Structure only from ₹575/sq.ft", "Work starts with 0 advance", "Free 2D + 3D design", "Fixed rate in writing"]}
       />
       <section className="section">
         <div className="wrap max-w-3xl">
           <h2 className="t-h2 text-center text-brand">{hi ? `${c.w}×${c.d} — manzil ke hisaab se kharcha` : `${c.w}×${c.d} — cost by number of floors`}</h2>
-          <div className="mt-6 overflow-hidden rounded-2xl border-2 border-brand">
-            <table className="w-full text-left text-[0.9375rem]">
+          <div className="mt-6 overflow-x-auto rounded-2xl border-2 border-brand">
+            <table className="w-full text-left text-[0.8125rem] sm:text-[0.9375rem]">
               <thead className="bg-brand text-white">
                 <tr>
-                  <th className="p-3">{hi ? "Manzil" : "Floors"}</th>
-                  <th className="p-3">{hi ? "Built-up" : "Built-up"}</th>
-                  <th className="p-3">₹1,500</th>
-                  <th className="p-3">₹1,900</th>
+                  <th className="p-2">{hi ? "Manzil" : "Floors"}</th>
+                  <th className="p-2">Built-up</th>
+                  <th className="p-2">₹1,050</th>
+                  <th className="p-2">₹1,500</th>
+                  <th className="p-2">₹1,800</th>
+                  <th className="p-2">₹2,200</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.floors} className="border-t border-line even:bg-brand-50">
-                    <td className="p-3 font-bold text-brand">{fl(r.floors)}</td>
-                    <td className="p-3">{inr(r.area)} sq.ft</td>
-                    <td className="p-3 font-semibold">₹{lakh(r.std)} L</td>
-                    <td className="p-3 font-semibold">₹{lakh(r.pre)} L</td>
+                    <td className="p-2 font-bold text-brand">{fl(r.floors)}</td>
+                    <td className="p-2">{inr(r.area)}</td>
+                    <td className="p-2 font-semibold">₹{lakh(r.basic)}L</td>
+                    <td className="p-2 font-semibold">₹{lakh(r.std)}L</td>
+                    <td className="p-2 font-semibold">₹{lakh(r.pre)}L</td>
+                    <td className="p-2 font-semibold">₹{lakh(r.lux)}L</td>
                   </tr>
                 ))}
               </tbody>

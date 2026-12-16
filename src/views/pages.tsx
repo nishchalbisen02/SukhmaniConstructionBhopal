@@ -63,12 +63,12 @@ export function homeMetadata(lang: Lang): Metadata {
     absoluteTitle: true,
     title:
       lang === "hi"
-        ? "Bhopal me Ghar ₹1,500/sq.ft se | 100% Vastu | 0 Advance | Sukhmani Construction"
-        : "House Construction Bhopal ₹1,500/sq.ft | 100% Vastu | 0 Advance | Sukhmani",
+        ? "Bhopal me Ghar Construction ₹575/sq.ft se | 100% Vastu | 0 Advance | Sukhmani"
+        : "House Construction Bhopal from ₹575/sq.ft | 100% Vastu | 0 Advance | Sukhmani",
     description:
       lang === "hi"
-        ? "Bhopal me apna ghar banwayein — ₹1,500 aur ₹1,900 per sq.ft package, saare tax shamil, 0 advance ke saath kaam start, 100% Vastu ke according, branded material, free 2D + 3D design. Sirf naam aur number se free consultation book karein."
-        : "Build your home in Bhopal with ₹1,500 and ₹1,900 per sq.ft packages — all taxes included, zero advance, 100% Vastu-compliant, branded material, free 2D + 3D design. Book a free consultation with just your name and number.",
+        ? "Bhopal me apna ghar banwayein — ₹575 (structure), ₹1,050, ₹1,500, ₹1,800 aur ₹2,200 per sq.ft package, 0 advance ke saath kaam start, 100% Vastu ke according, branded material, free 2D + 3D design. Sirf naam aur number se free consultation book karein."
+        : "Build your home in Bhopal with rates of ₹575 (structure), ₹1,050, ₹1,500, ₹1,800 and ₹2,200 per sq.ft — zero advance, 100% Vastu-compliant, branded material, free 2D + 3D design. Book a free consultation with just your name and number.",
   });
 }
 
@@ -116,7 +116,7 @@ export function packagesMetadata(lang: Lang): Metadata {
     lang,
     path: "/packages",
     absoluteTitle: true,
-    title: `${t.pageTitle} — ₹1,500 & ₹1,900 | Sukhmani`,
+    title: `${t.pageTitle} — ₹575 se ₹2,200/sq.ft | Sukhmani`,
     description: t.pageSub,
   });
 }
